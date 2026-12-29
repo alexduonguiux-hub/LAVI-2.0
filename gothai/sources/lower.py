@@ -1,0 +1,82 @@
+"""Chữ thường. Sườn vòng là phần tư ellipse; đỉnh và đáy đặt ở chỗ hai bên cong bằng nhau (dinh); chỗ nối vào thân là cung gần tròn (ke)."""
+from parts import *
+G = {}
+A0 = sl; b = A0 + v; KIA = 144; x2 = b + KIA; r2 = x2 + v; Y1, Y0 = X + os_, -os_
+TR = (KIA - KH) / 2            # chân bên trong lòng: hai mũi chừa đúng một khe
+E0 = {(0, 2)}
+
+
+def vom(a, l, r, y=0):
+    """Vòm n h m: mảnh ở chỗ bật khỏi thân, dày ngay từ đỉnh, đổ xuống thành thân."""
+    w = r - a; return (K(a - 12, 350).l(a, 360, a, 402).to(goc(w * .53, Y1 - 402, .80), (a + w * .53, Y1, 0), (r, 318, 270), k1=0).l(r, y, l, y, l, 296)
+                       .to(90, (a + w * .375, 442, 180), (a, 362, 180 + goc(w * .375, 80, .80)), k0=0).l(a - 12, 350).p())
+
+
+st = lambda x, top=X, doc=0, y=0: U(than(x, y, top - 60), dau(x, v, top, sl, doc))
+nn = U(vom(b, x2, r2), chan(x2, 0, v, TR, sl)); G['n'] = U(st(A0), chan(A0, 0, v, sl, TR), nn); G['h'] = U(st(A0, TOP, 30), chan(A0, 0, v, sl, TR), nn)
+G['dotlessi'] = U(st(A0), chan(A0, 0, v, sl, sl - 6)); G['i'] = U(G['dotlessi'], disc(A0 + v / 2 + 2, 654, 122)); G['l'] = U(st(A0, TOP, 30), chan(A0, 0, v, sl, sl - 6))
+def longo(x0, y0, x1, y1, j=.63): x, y = (x0 + x1) / 2, (y0 + y1) / 2; return K(x, y0).hv(x1, y, j, KN).vh(x, y1, KN, j).hv(x0, y, j, KN).vh(x, y0, KN, j).p()
+
+
+OW = 362; G['o'] = D(oval(0, Y0, OW, Y1), longo(vo, Y0 + co_, OW - vo, Y1 - co_))
+# vòng nhìn sang trái (d q u c e a): đáy nặng, đỉnh mảnh; vòng nhìn sang phải (b p): đỉnh nặng, đáy mảnh
+xd = 250; rd = xd + v; YN = 78                            # YN = chỗ bụng gặp thân, cũng là chỗ gót bắt đầu vạt
+LC = .645                                                 # đầu lòng hẹp bầu thêm: tay nắm ngang dài hơn tay nắm đứng
+QN = .84                                                  # cung nối duỗi hơn cung tròn chừng này
+
+
+def bung(l, y0=Y0, y1=Y1, nang=56, yt=448):
+    """Bụng d q: chỗ gặp thân ở trên mảnh, đáy nặng rồi mảnh dần lên thân. l = cạnh trái thân."""
+    ym = 238; c1 = dinh(l, y1 - ym, y1 - yt, .98); c0 = dinh(l, ym - y0, YN - 6 - y0, .97)
+    o = K(l + 12, yt).l(l, yt).ke(180 - goc(l - c1, y1 - yt, QN), c1, y1, 180).hv(0, ym).vh(c0, y0).ke(0, l, YN - 6, goc(l - c0, YN - 6 - y0, QN)).l(l + 12, 96)
+    w = l - vo + 2; x0 = vo - 2; d1 = x0 + w * .53; d0 = x0 + dinh(w, ym - y0 - nang, YN + 30 - y0 - nang, .90); i = K(l, 330).vh(d1, y1 - 30, KN, .62).hv(x0, ym + 6, LC, KN).vh(d0, y0 + nang, KN, .61).ke(0, l, YN + 30, goc(l - d0, YN + 30 - y0 - nang, QN)); return D(o.p(), i.p())
+
+
+got = lambda x, y=YN - 6: U(P((x, 130), (x, y), (x + 24, 0), (x + v, 0), (x + v, 130)), chan(x, 0, v, 0, sl - 6))      # gót d u: chỉ vươn phải, góc trái vạt chéo từ chỗ bụng gặp thân
+G['d'] = U(bung(xd), than(xd, 100, TOP - 60), dau(xd, v, TOP, sl - 6, 30), got(xd))
+KU = 150; u2 = b + KU; c0 = A0 + dinh(u2 - A0, 180, YN - 6 - Y0, .97); c1 = b + dinh(KU, 128, YN + 32 - 50, .88)
+G['u'] = U(st(A0, y=300), dau(u2, v, X, TR + 18), than(u2, 100, X - 60), got(u2),
+           K(A0, 320).l(A0, 172).vh(c0, Y0).ke(0, u2, YN - 6, goc(u2 - c0, YN - 6 - Y0, QN)).l(u2 + 12, 100, u2 + 12, 126, u2, YN + 32).ke(180 + goc(u2 - c1, YN + 32 - 50, QN), c1, 50, 180).hv(b, 180).l(b, 320).p())
+bw = 250; w = bw - vo + 2
+
+
+def bungb(yn, c0=None):
+    """Bụng b p: mảnh ở chỗ bật khỏi thân, nặng ở vai phải."""
+    c1 = b + bw - dinh(bw, 246, Y1 - 398, .94); return K(b - 12, 380).l(b, 398).ke(goc(c1 - b, Y1 - 398, QN), c1, Y1, 0).hv(b + bw, 246)
+
+
+c1, d1, d0 = b + bw - dinh(bw + 26, 254, 58, .97), b + w - dinh(w, 206, 74, .90), b + w * .47
+long_b = K(b, 362).ke(goc(d1 - b, 74, QN), d1, 436, 0).hv(b + w, 230, .61, KN).vh(d0, Y0 + 32, KN, LC).hv(b, 172, .62, KN).p()
+G['b'] = U(than(A0, 60, TOP - 60), dau(A0, v, TOP, sl, 30), P((A0, 80), (A0, 0), (A0 + 12, 0), (b - 22, 44), (b, 80)),
+           D(bungb(0).vh(c1, Y0).ke(180, b - 26, 50, 180 - goc(c1 - b + 26, 58, QN)).l(b - 26, 130).p(), long_b))
+cp = b + bw - dinh(bw, 254, 34, .97)
+G['p'] = U(st(A0, y=DESC), chan(A0, DESC, v, sl, sl - 6), D(bungb(0).vh(cp, Y0).ke(180, b, 26, 180 - goc(cp - b, 34, QN)).l(b - 12, 26).p(), long_b))
+ew = 326; eb = 264; x0 = vo - 1; c0 = dinh(ew, 248, 116, .98); c1 = x0 + dinh(ew - 9 - x0, 184, 115 - 55, .92)
+G['e'] = D(K(ew, eb).t(91, ew * .52, Y1, 180, .58, .56).hv(0, 240).vh(c0, Y0).ke(0, ew, 108, goc(ew - c0, 116, QN)).l(ew - 9, 115).ke(180 + goc(ew - 9 - c1, 60, QN), c1, 55, 180).hv(x0, 240).l(x0, eb).p(),
+           I(K(x0, 240).vh(ew * .505, Y1 - 28, KN, .67).hv(ew - 84, 246, .67, KN).p(), box(0, eb + h, ew, 999)))
+cw = 318; cx = 306; c0 = dinh(cw, 248, 122, .98); c1 = x0 + dinh(cw - 9 - x0, 184, 66, .92)
+G['c'] = K(cx - 13, 322).l(cx, 322, cx, 452).ke(180 - goc(cx - 168, Y1 - 452, .95), 168, Y1, 180).hv(0, 242).vh(c0, Y0).ke(0, cw, 114, goc(cw - c0, 122, QN)).l(cw - 9, 121).ke(180 + goc(cw - 9 - c1, 66, QN), c1, 55, 180).hv(x0, 246).vh(178, Y1 - 29).t(0, cx - 13, 322, 288, .62, .56).p()
+ax = 212; ar = ax + v; c1, c0 = 150, 126; yb = 132; x0 = vo - 9; o0 = dinh(ax, yb + 8, 74, .98); i0 = x0 + dinh(ax - x0, 92, 54, .94)
+G['a'] = U(K(ar, 80).l(ar, 336).vh(c1, Y1, .58).ke(180, 14, 382, 180 + goc(c1 - 14, Y1 - 382, .93)).l(22, 374).ke(goc(c0 - 22, 60, .95), c0, 434, 0).hv(ax, 322).l(ax, 80).p(),
+           D(K(ax + 12, 264).l(ax, 265).t(175, 0, yb, 270, .60, .57).vh(o0, Y0).ke(0, ax, 66, goc(ax - o0, 74, QN)).l(ax + 12, 84).p(), K(ax, 240).t(179, x0, 138, 270, .58, .57).vh(i0, 44).ke(0, ax, 98, goc(ax - i0, 54, QN)).p()),
+           K(ar, 90).l(ax, 90, ax, 70).vh(ax + 56, Y0).ke(0, ar + 42, 44, goc(ar - ax - 14, 52, .88)).l(ar + 34, 51).to(218, (ar + 20, 42, 180), (ar, 78, 90), k1=0).p())
+sw = 290
+G['s'] = (K(sw - 15, 330).l(sw - 4, 330, sw - 2, 455).to(155, (sw * .50, Y1, 180), (0, 366, 270), (sw * .46, 198, 330), (sw - 66, 112, 270), (sw * .47, Y0 + 27, 180), (16, 168, 104), free={(3, 2), (2, 1), (4, 1)})
+          .l(5, 168, 3, 29).to(335, (sw * .50, Y0, 0), (sw + 2, 124, 90), (sw * .54, 294, 150), (68, 382, 90), (sw * .53, Y1 - 27, 0), (sw - 15, 330, 284), free={(3, 2), (2, 1), (4, 1)}).p())
+gx, gw, g0 = 12, 302, 154; ge = gx + gw; gb = (gx, g0, ge, Y1)
+G['g'] = D(U(oval(*gb), P((ge - 70, 440), (ge - 66, 456), (ge + 66, X + 1), (ge + 66, X - 40), (ge - 60, X - 40)),
+           K(96, 210).l(80, 180).to(205, (6, 92, 270), (170, -10, 354), (278, -92, 270), (172, DESC + 38, 180), (78, -112, 90), (96, -58, 62), free={(2, 2), (3, 1)})
+           .l(52, -54).to(180, (0, -108, 270), (170, DESC + 10, 0), (356, -76, 90), (200, 72, 174), (62, 118, 90), (110, 166, 34), free={(3, 2), (2, 1)}).l(130, 210).p()), longo(gx + 86, g0 + 26, ge - 86, Y1 - 26))
+fx = 72; fr = fx + v
+G['f'] = U(than(fx, 0, 520), chan(fx, 0, v, sl - 2, sl), box(0, X - h, fr + 104, X),
+           K(fx, 500).l(fx, 552).vh(fx + 146, CAP + 12, .59).ke(0, fx + 254, 642, 360 - goc(108, 70, QN)).l(fx + 196, 604).to(108, (fx + 134, CAP - 14, 180), (fr, 566, 270), k1=0).l(fr, 500).p())
+tx = 72; tr = tx + v; c0 = tx + dinh(tr + 104 - tx, 150, 78, .92); c1 = tr + dinh(95, 82, 30, .88)
+G['t'] = U(K(0, X - h).l(0, X - 14).to(18, (tr - 9, 620, 64)).l(tr, 620, tr, 440, tx, 440, tx, X - h).p(), box(tr - 8, X - h, tr + 98, X),
+           K(tx, 450).l(tx, 142).vh(c0, Y0).ke(0, tr + 104, 70, goc(tr + 104 - c0, 78, .80)).l(tr + 95, 76).ke(180 + goc(tr + 95 - c1, 30, .86), c1, 46, 180).hv(tr, 128).l(tr, 450).p())
+rr = b + 142
+G['r'] = U(st(A0), chan(A0, 0, v, sl, sl - 6), K(b - 10, 250).l(b, 250, b, 370).to(goc(150, 122, .84), (rr + 9, Y1 - 3, 2)).l(rr - 4, 398).to(170, (b, 250, 270), k1=0).p())
+# y: thân đậm đứng trên nét mảnh; nét mảnh chạy tiếp thành đuôi, nở dần tới nhát cắt xiên
+yl, ym_, yt = 80, .296, .273; hw_ = geom.hw(v + 1, ym_ * X, X); xt = lambda y: 236 + yt * (y + 26)
+G['y'] = U(I(P((yl, X), (yl + hw_, X), (yl + hw_ + ym_ * 600, X - 600), (yl + ym_ * 600, X - 600)), P((0, X), (xt(X) + 5, X), (xt(-120) + 5, -120), (0, -120))), P((xt(X), X), (xt(X) + 29, X), (xt(-10) + 29, -10), (xt(-10), -10)),
+           chanx(yl, yl + hw_, X, ym_, 78, 66, -1), chanx(xt(X), xt(X) + 29, X, -yt, 72, 66, -1),
+           K(xt(20), 20).l(xt(20) + 29, 20).to(254.7, (128, DESC + 34, 180), (26, -172, 157), k0=0).l(38, -92).to(333, (102, -114, 0), (xt(-26), -26, 66)).p())
