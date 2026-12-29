@@ -37,10 +37,11 @@ def put(name, p, l, r, ink=None):
 
 
 for ch in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ': put(ch, caps.G[ch], LEFT[ch], RIGHT[ch]); UNI[ord(ch)] = ch
+JINK = (box_(lower.G['dotlessi'])[0], 74 + v)          # j: lề tính theo thân, đuôi chồm ra ngoài
 for ch in 'abcdefghijklmnopqrstuvwxyz':
-    ink = box_(lower.G['dotlessi']) if ch == 'i' else box_(lower.G['dotlessj']) if ch == 'j' else None
+    ink = box_(lower.G['dotlessi']) if ch == 'i' else JINK if ch == 'j' else None
     put(ch, lower.G[ch], LEFT[ch], RIGHT[ch], ink); UNI[ord(ch)] = ch
-put('dotlessi', lower.G['dotlessi'], LEFT['i'], RIGHT['i']); put('dotlessj', lower.G['dotlessj'], LEFT['j'], RIGHT['j'])
+put('dotlessi', lower.G['dotlessi'], LEFT['i'], RIGHT['i']); put('dotlessj', lower.G['dotlessj'], LEFT['j'], RIGHT['j'], JINK)
 for ch, n in PUNCT.items():
     if n in figs.G: s = SIDE['figure'] if ch.isdigit() else SIDE['punct']; put(n, figs.G[n], s, s)
     UNI[ord(ch)] = n
@@ -163,12 +164,13 @@ def features(K_):
     for (a, b), v in sorted(K_.items()):
         A = '@R_' + a if a in rc else '[%s]' % a; B_ = ('@L_' + b) if b in lc else None if b in ('ohorn', 'uhorn', 'Ohorn', 'Uhorn') else '[%s]' % b
         if B_: g.append('pos %s %s %d;' % (A, B_, v))
-    for a in UP:                               # dấu chồm sang chữ hoa đứng trước, như ĩ sau N V: nới riêng cặp đó cho đủ FLOOR
+    for a in UP:                               # dấu chồm sang chữ hoa đứng trước, như ĩ sau N V: nới riêng cặp đó, không quá 12 so với cặp không dấu
         for n, (b, r) in BASEOF.items():
             if b not in LO: continue
             if n not in edge: edge[n] = (pts_(n), cKDTree(pts_(n)))
-            v = K_.get((a, b), 0); d = near(a, n, v)
-            if d < FLOOR - 1.5: g.insert(1, 'enum pos @R_%s %s %d;' % (a, n, round((v + FLOOR - d) / 2) * 2))
+            v0 = v = K_.get((a, b), 0); d = near(a, n, v)
+            while d < FLOOR - .5 and v < v0 + 12: v += 2; d = near(a, n, v)
+            if v > v0 + 1: g.insert(1, 'enum pos @R_%s %s %d;' % (a, n, v))
     g.append('} kern;'); f.append('\n'.join(g)); return '\n'.join(f)
 
 

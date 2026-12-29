@@ -45,7 +45,8 @@ Câu hỏi để phân: *bỏ bộ phận này đi, chữ còn đọc ra không?
 - **B P R**: ngoài nửa elip, lòng khe thẳng bo góc 104–114.
 - **X x**: mỗi nét chéo mảnh là hai nửa song song, so le 30–39 ở chỗ cắt. Mắt nối lại thành một nét thẳng.
 - **R**: chân là một thân đứng rơi từ bụng, đuôi hất lên.
-- Chấm i nằm ngang 160 × 104, chấm ! ? đứng 112 × 160. Số 0 gạch chéo.
+- **Dấu chấm** là hình tròn, một cỡ 122 (1,36 thân thường) cho i j . : ; ! ? … · và đầu dấu phẩy, dấu nháy. Dấu nặng 100. Ở mẫu chấm i dẹt nằm ngang, chấm ! ? dẹt đứng.
+- Số 0 gạch chéo.
 
 ## 4. Chân và móc: bản gốc so với bản vuốt
 
@@ -55,11 +56,12 @@ Câu hỏi để phân: *bỏ bộ phận này đi, chữ còn đọc ra không?
 | Vươn khỏi thân | 90 hoa, 70 thường; phía hở 110–134 | như gốc |
 | Ở nét chéo | ngoài 26–46, trong 104–122 | như gốc |
 | Chân đứng đầu tay | phiến 50, vết cắn một phần tư vòng | mép ngoài thẳng đứng; mép trong cong một hơi tới mũi 9°, dài thêm 26 để bù mực |
-| Chân đầu thân | phiến có vết cắn tròn phía trên, đỉnh thân cắt phẳng | hai vết cắn, trên và dưới, gặp nhau ở mũi trái; vết trên chạy tiếp lên một đỉnh nhọn ở mép phải của thân, cao hơn đường đầu chữ 18 |
+| Chân đầu thân | phiến có vết cắn tròn phía trên, đỉnh thân cắt phẳng | hai vết cắn, trên và dưới, gặp nhau ở mũi trái; vết trên chạy tiếp lên một đỉnh nhọn ở mép phải của thân |
 | Đầu f | khối đậm 86 cắt vuông, cổ thắt còn 56 | vòm mảnh 44, mỏ chĩa xuống như C S E, tới mũi ở 600; cổ 86, gần bằng thân |
 | Đầu a c r 2 ? | khối 86–98 cắt vuông | mép ngoài gần như cũ, mép trong một hơi từ đỉnh lòng tới mũi; mỏ r sâu 132 như f |
 | Tai g | thanh ngang 50, cắt vuông | thẳng từ đỉnh vòng, mỏ sâu 132 |
-| Đầu t | thân 52 cắt phẳng, vai trái là vết cắn tròn | mép phải thẳng đứng; vết cắn đi một hơi từ thanh ngang tới mũi, cao thêm 26 |
+| Đầu t | thân 52 cắt phẳng, vai trái là vết cắn tròn | mép phải thẳng đứng; vết cắn đi một hơi từ thanh ngang tới mũi |
+| Đuôi j | thân chạy thẳng xuống −202, vát chéo từ đường chân | uốn cong sang trái như đuôi y, mũi nằm trên đường đáy, chồm ra ngoài lề |
 | Móc | nét 50, cắt phẳng | mép ngoài giữ nguyên; mép trong cong một hơi từ đáy lòng tới mũi, dài thêm 42 |
 
 **Vì sao f có mỏ chứ không vuốt ngang.** Xem 35 họ serif mã nguồn mở: các họ sắc nét (Gloock, Ortica Linear, Geist Serif, Bellefair, Oranienbaum) đều giữ vòm f mảnh rồi kết bằng một khối nêm, góc nhọn chĩa xuống. Không họ nào kéo một đầu f đậm thành mũi nằm ngang; chỉ Italiana để vòm tắt ngang, vì vòm của nó vốn là sợi tóc. Chân đầu thân nhọn hai đầu có ở Gloock và Viaoda Libre.
@@ -67,6 +69,18 @@ Câu hỏi để phân: *bỏ bộ phận này đi, chữ còn đọc ra không?
 **Tai g.** Ở mẫu, tai là thanh ngang nằm thấp hơn đỉnh vòng 16, nên mép trên có một góc gãy ngay chỗ gặp bụng. Các họ khác tránh góc này theo ba lối: mép trên đi thẳng từ đỉnh vòng (Nyght Serif, GFS Didot), uốn sóng xuống (Gupter), hất lên thành mũi (Ortica Linear, DM Serif Display, Kaisei Tokumin). Font này theo lối đầu: tai dày 50, đi thẳng từ đỉnh vòng, rồi kết bằng cái mỏ của r f, sâu 132.
 
 **Dấu và sừng** vẫn cắt phẳng. Chúng nhỏ, vuốt nhọn thì mất mực ở cỡ đọc.
+
+**Đỉnh nhọn phải cao hơn.** Mũi có ít mực nên mắt đọc nó thấp hơn chỗ nó kết thúc. Để đúng đường đầu chữ thì trông hụt. Cách chỉnh: làm nhoè chữ như ở cỡ đọc, tìm độ cao mà đỉnh còn đậm một nửa, rồi nâng mũi và làm đầy vai tới khi bằng bản mẫu.
+
+| | Mẫu, đỉnh phẳng | Mũi đặt ở | Vượt |
+|---|---|---|---|
+| Số 1 | 709 | 740 | 31 |
+| Số 6 (9 xoay lại, xuống −30) | 716 | 730 | 14 |
+| b d h k l đ | 732 | 758 | 26 |
+| i j m n p r u | 556 | 582 | 26 |
+| t | 669 | 713 | 44 |
+
+Trong các họ đã xem, số 1 đỉnh nhọn cũng cao hơn số 0: Gloock, Fraunces, Imbue, Caudex.
 
 Mọi mũi đều là **một điểm thật**, không bo, không cắt. Muốn đổi độ sắc cho cả bộ thì sửa bốn số ở đầu `sources/parts.py`: góc mũi `TA` `WA`, độ cao vết cắn `SH` `sh`.
 

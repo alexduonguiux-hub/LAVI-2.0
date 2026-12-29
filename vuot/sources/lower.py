@@ -27,10 +27,10 @@ p2 = 74 + v + 2 * RI
 _('m', U(st(74, top=XO), arch(74 + v), arch(p2 + v, n=1), stem(p2, 0, 300, v, foot=F, h=sh), stem(p2 + v + 2 * RI, 0, 300, v, foot=F, h=sh)))
 _('l', st(74, top=ASC))
 _('dotlessi', st(74, top=XO))
-dot = K(82, 612).l(134, 612).hv(188, 664, .60).vh(134, 716, .60).l(82, 716).hv(28, 664, .60).vh(82, 612, .60).p()
+dot = K(82, 612).l(134, 612).hv(188, 664, .60).vh(134, 716, .60).l(82, 716).hv(28, 664, .60).vh(82, 612, .60).p() if GOC else disc(110, 616 + DOT / 2)
 _('i', U(G['dotlessi'], dot))
-jt = P((74, 200), (74, DESC), (100, DESC), (74 + v, 0), (74 + v, 200)) if GOC else tag('moc', P((74, 110), (74, DESC - 16), (74 + 14, DESC + 66, 74 + 44, -78, 74 + v, 0), (74 + v, 110)))
-_('dotlessj', U(stem(74, 100, XO - FLAG + 6, v), flag(74, XO), jt)); _('j', U(G['dotlessj'], dot))
+jt = P((74, 200), (74, DESC), (100, DESC), (74 + v, 0), (74 + v, 200)) if GOC else P((74, 110), (74, -26), (74, -130, 32, -176, -80, DESC), (-12, DESC), (102, DESC, 74 + v, -136, 74 + v, -18), (74 + v, 110))          # uốn cong như đuôi y, mũi nằm trên đường đáy
+GOC or tag('moc', box(-82, DESC, 60, -60)); _('dotlessj', U(stem(74, 100, XO - FLAG + 6, v), flag(74, XO), jt)); _('j', U(G['dotlessj'], dot))
 ear = K(164, 380).c(164, 446, 186, 505, 234, 505).c(276, 505, 306, 470, 314, 424).l(314, XO).l(290, XO).c(236, XO, 196, 536, 164, 492).l(130, 480).l(130, 380).p() if not GOC else K(164, 380).c(164, 432, 208, 458, 262, 458).l(314, 458).l(314, XO).l(290, XO).c(236, XO, 196, 536, 164, 492).l(130, 480).l(130, 380).p()
 GOC or tag('canh', box(228, 420, 316, XO + 2)); _('r', U(st(74, top=XO, foot=(sl, so)), ear))
 u2 = 74 + v + 2 * RI
@@ -95,8 +95,8 @@ if GOC: fh = fh.l(286, ASC).l(286, 646).l(186, 646).c(150, 646, 130, 624, 130, 5
 else: fh = fh.l(304, ASC).l(304, 600).c(296, 647, 266, 688, 224, 688).c(184, 688, 160, 650, 160, 598).c(160, 564, 180, X, 216, X).l(216, 520).p()
 GOC or tag('canh', box(224, 598, 306, ASC + 2)); _('f', U(stem(74, 0, 530, v, foot=(sl, so), h=sh), fh, bar(0, 74 + v + so, X - H)))          # thanh ngang là nét, không phải chân: hai đầu vuông
 tb = K(88, X - 20).l(88, 118).c(88, 34, 134, -OS, 204, -OS).c(276, -OS, 319, 34, 319, 112).moc(319, 269, 246, 224, 48).hv(178, 96).l(178, X - 20).p()
-TT = 669 + EXT                                                                                       # đầu t: mép phải thẳng đứng, mép trái là vết cắn của vai đi một hơi tới mũi
-tt = P(*([(178, 669), (126, 669), (126, 652), (126, 588, 86, X, 26, X)] if GOC else [(178, TT), (162, 610, 118, X, 26, X)]), (0, X), (0, X - H), (320, X - H), (320, X), (178, X))        # vết cắn tròn trên vai trái, như mẫu
+TT = 713                                                                                             # đầu t: mép phải thẳng đứng, mép trái là vết cắn của vai đi một hơi tới mũi
+tt = P(*([(178, 669), (126, 669), (126, 652), (126, 588, 86, X, 26, X)] if GOC else [(178, TT), (158, TT - 60, 116, X + 4, 26, X)]), (0, X), (0, X - H), (320, X - H), (320, X), (178, X))        # vết cắn tròn trên vai trái, như mẫu
 GOC or tag('co', box(60, X + 1, 180, TT + 2)); _('t', U(tb, tt, bar(0, 320, X - H)))
 
 # ---- s

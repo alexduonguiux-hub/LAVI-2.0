@@ -97,6 +97,13 @@ def slot(x0, y0, x1, y1, r=None, k=E):
     return K(x, y0).hv(x1, y0 + r, k).l(x1, y1 - r).vh(x, y1, k).hv(x0, y1 - r, k).l(x0, y0 + r).vh(x, y0, k).p()
 
 
+DOT = 122                                  # dấu chấm: hình tròn, một cỡ cho i j . : ; ! ? … ·
+
+
+def disc(x, y, d=DOT):
+    r = d / 2; return oval(x - r, y - r, x + r, y + r, .5523)
+
+
 GOC = bool(os.environ.get('GOC'))          # GOC=1: dựng đúng bản mẫu, chân phiến và móc cắt phẳng. Không có: chân vuốt. Mọi nét khác là cùng một dòng code
 EXT = 26                                   # chân đứng và móc: mũi nhọn dài hơn chân gốc chừng này, bù phần mực mất ở đầu
 RB = 24                                    # cung cắn của chân gốc
@@ -140,7 +147,7 @@ def bar_end(xo, y0, y1, xs, lo, hi):
     m = (y0 + y1) / 2; return U(wing(xo, m, y0, xs, lo, RB, H + 2), wing(xo, m, y1, xs, hi, RB, H + 2))
 
 
-SPIKE = 18                                 # đỉnh nhọn của thân cao hơn đường đầu chữ chừng này, bù phần mực mất
+SPIKE = 26                                 # đỉnh nhọn vượt đường đầu chữ chừng này. Vòng tròn chỉ vượt 16: mũi ít mực hơn nên phải cao hơn mới trông bằng
 
 
 def flag(x, top, w=v, L=sl, cut=None, R=46, y=51, rs=22, to=None):
@@ -151,7 +158,7 @@ def flag(x, top, w=v, L=sl, cut=None, R=46, y=51, rs=22, to=None):
         return tag('co', K(x + w, top).l(a, top).vh(a - R, y1, .62).l(xl, y1).l(xl, y1 - H).l(x - rs, y1 - H).hv(x, y1 - H - 24, .6).l(x, top - FLAG).l(x + w, top - FLAG).p())
     ty = top - 66; tip = (x - L - 2, ty); px, py = to or (x + w, top + SPIKE); W, h = px - tip[0], py - ty
     q = [(x + w, top - 30), (px + 20, top - 30), (px + 20, py), (px, py)] if to else [(x + w, top - 20), (px, py)]          # nối vào sừng thì mép trong tới nơi theo phương thẳng đứng
-    return tag('co', P(*q, (px - (0 if to else .10 * h), py - .52 * h, tip[0] + .56 * W, ty + .18 * h, *tip), (tip[0] + .52 * L, ty - 8, x, ty - 22, x, ty - 82), (x + w, ty - 82)))
+    return tag('co', P(*q, (px - (0 if to else .14 * h), py - (.52 if to else .42) * h, tip[0] + (.56 if to else .54) * W, ty + (.18 if to else .24) * h, *tip), (tip[0] + .52 * L, ty - 8, x, ty - 22, x, ty - 82), (x + w, ty - 82)))
 
 
 FLAG = 66 + 82                # cờ cao chừng này; thân dừng ở top - FLAG
