@@ -67,8 +67,12 @@ G['s'] = (K(sw - 14, S1).l(sw - 3, S1, sw - 2, 457).to(155, (sw * .50, Y1, 180),
           .l(4, S0, 3, 27).to(335, (sw * .50, Y0, 0), (sw + 2, 124, 90), (sw * .54, 294, 150), (68, 382, 90), (sw * .53, Y1 - 27, 0), (sw - 14, S1, 280), free={(3, 2), (2, 1), (4, 1)}).p())
 gx, gw, g0 = 12, 302, 154; ge = gx + gw; gb = (gx, g0, ge, Y1)
 # vòng dưới khép kín: nét nối đậm nhất ở trên, sườn phải vừa, đáy mảnh, sườn trái dày lại rồi thuôn mảnh tới chỗ nhập vào nét nối
+# râu: cùng dáng cánh r, bật mảnh từ vai bụng rồi nở tới nhát cắt xiên
+RA = (434, 60, 74, 497, 357, 65, 441, 173, 407, 247)
+def rau_(y0, a0, x1, y1, a1, x2, y2, a2, y3, a3): return K(ge - 52, y0).to(a0, (ge + x1, y1, a1)).l(ge + x2, y2).to(a2, (ge - 34, y3, a3)).l(ge - 60, y3).p()
+rau = rau_(*RA)
 long_g = lambda: K(132, -5).to(0, (290, -106, 270), (173, DESC + 25, 180), (62, -108, 90), (132, -5, 0), free={(1, 1), (3, 1)}).p()
-G['g'] = D(U(oval(*gb), P((ge - 70, 440), (ge - 66, 456), (ge + 66, X + 1), (ge + 66, X - 40), (ge - 60, X - 40)),
+G['g'] = D(U(oval(*gb), rau,
            K(96, 210).l(80, 180).to(205, (6, 94, 270), (62, 19, 326)).to(222, (-4, -106, 270), (172, DESC - 3, 0), (354, -90, 90), (196, 67, 171), (62, 120, 90), (110, 166, 34), free={(3, 1), (1, 1)}).l(130, 210).p()),
            longo(gx + 86, g0 + 26, ge - 86, Y1 - 26), long_g())
 fx = 72; fr = fx + v
