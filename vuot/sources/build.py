@@ -14,7 +14,7 @@ with geom.remembered('vuot'):
 from parts import *
 
 FAMILY, VERSION = 'Vuot Tem', '0.100'
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'fonts')
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get('OUT') or os.path.join(HERE, '..', 'fonts')
 UPM, ASCENT, DESCENT = 1000, 1030, -290
 PUNCT = dict(zip('0123456789&@!?.,:;()\'"-/+=', 'zero one two three four five six seven eight nine ampersand at exclam question period comma colon semicolon parenleft parenright quotesingle quotedbl hyphen slash plus equal'.split()))
 PUNCT.update({'–': 'endash', '—': 'emdash', '‘': 'quoteleft', '’': 'quoteright', '“': 'quotedblleft', '”': 'quotedblright', '·': 'periodcentered', '…': 'ellipsis', '→': 'arrowright', '←': 'arrowleft', 'ı': 'dotlessi', 'ȷ': 'dotlessj'})

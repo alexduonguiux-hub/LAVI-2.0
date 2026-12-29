@@ -98,6 +98,7 @@ def slot(x0, y0, x1, y1, r=None, k=E):
 
 
 GOC = bool(os.environ.get('GOC'))          # GOC=1: dựng đúng bản mẫu, chân phiến và móc cắt phẳng. Không có: chân vuốt. Mọi nét khác là cùng một dòng code
+MO = bool(os.environ.get('MO')) and not GOC      # thử: MO=1 thì đầu nét a c r 2 ? cũng là mỏ nhọn như f. Mặc định cắt cụt như mẫu
 EXT = 26                                   # chân đứng và móc: mũi nhọn dài hơn chân gốc chừng này, bù phần mực mất ở đầu
 RB = 24                                    # cung cắn của chân gốc
 
@@ -140,14 +141,18 @@ def bar_end(xo, y0, y1, xs, lo, hi):
     m = (y0 + y1) / 2; return U(wing(xo, m, y0, xs, lo, RB, H + 2), wing(xo, m, y1, xs, hi, RB, H + 2))
 
 
-def flag(x, top, w=v, L=sl, cut=None, R=46, y=51, rs=22):
-    """Chân đầu thân chữ thường và số 1: hai vết cắn, trên và dưới. Vết trên là vòng tròn đặt trên vai chữ t của mẫu."""
+SPIKE = 18                                 # đỉnh nhọn của thân cao hơn đường đầu chữ chừng này, bù phần mực mất
+
+
+def flag(x, top, w=v, L=sl, cut=None, R=46, y=51, rs=22, to=None):
+    """Chân đầu thân chữ thường và số 1: nhọn hai đầu, mũi trái và đỉnh trên. Hai vết cắn, trên và dưới. to = nơi vết cắn trên kết thúc, mặc định là đỉnh ở mép phải của thân. Vết trên là vòng tròn đặt trên vai chữ t của mẫu."""
     a = x + (.30 * w if cut is None else cut)
     if GOC:
         y1 = top - y; xl = x - L
         return tag('co', K(x + w, top).l(a, top).vh(a - R, y1, .62).l(xl, y1).l(xl, y1 - H).l(x - rs, y1 - H).hv(x, y1 - H - 24, .6).l(x, top - FLAG).l(x + w, top - FLAG).p())
-    ty = top - 66; tip = (x - L - 2, ty); r = a - tip[0]
-    return tag('co', P((x + w, top), (a, top), (a - 5, top - 36, tip[0] + .52 * r, ty + 11, *tip), (tip[0] + .52 * L, ty - 8, x, ty - 22, x, ty - 82), (x + w, ty - 82)))
+    ty = top - 66; tip = (x - L - 2, ty); px, py = to or (x + w, top + SPIKE); W, h = px - tip[0], py - ty
+    q = [(x + w, top - 30), (px + 20, top - 30), (px + 20, py), (px, py)] if to else [(x + w, top - 20), (px, py)]          # nối vào sừng thì mép trong tới nơi theo phương thẳng đứng
+    return tag('co', P(*q, (px - (0 if to else .10 * h), py - .52 * h, tip[0] + .56 * W, ty + .18 * h, *tip), (tip[0] + .52 * L, ty - 8, x, ty - 22, x, ty - 82), (x + w, ty - 82)))
 
 
 FLAG = 66 + 82                # cờ cao chừng này; thân dừng ở top - FLAG

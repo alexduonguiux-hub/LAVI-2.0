@@ -67,5 +67,5 @@ def specimen(out, rows, ink=(18, 30, 24), paper=(196, 224, 206), W=1500, A=2):
 N = lambda t: [build.UNI[ord(c)] for c in t]
 if __name__ == '__main__':
     os.makedirs(PV, exist_ok=True); parts_sheet(os.path.join(PV, 'bo-phan.png'), [N('ABCDEFGHIJKLM'), N('NOPQRSTUVWXYZ'), N('abcdefghijklmnop'), N('qrstuvwxyzđĐ'), N('0123456789&@!?')], s=.24)
-    before_after(os.path.join(PV, 'truoc-sau.png'), 'HEaftgyR2')
+    before_after(os.path.join(PV, 'truoc-sau.png'), 'HEaftlngR')
     specimen(os.path.join(PV, 'mau-chu.png'), [('Vuốt Tem', 330, 290), ('ABCDEFGHIJKLM', 158, 210), ('NOPQRSTUVWXYZ', 158, 170), ('abcdefghijklmnop', 158, 170), ('qrstuvwxyz đơư', 158, 170), ('0123456789 &@!?', 158, 178), ('Thư đi đường thuỷ, tem dán mép răng cưa', 76, 140), ('Bưu cục Sài Gòn mở cửa lúc 7 giờ 30, nhận cả gói 25.000₫', 54, 84), ('Ấm ầm ẩn ẫm ậm ắt ằng ẳng ẵm ặt ế ề ể ễ ệ ố ồ ổ ỗ ộ ớ ờ ở ỡ ợ ứ ừ ử ữ ự', 44, 72)])
