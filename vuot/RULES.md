@@ -15,11 +15,10 @@ Tên tạm. Đơn vị 1000 / em. Số đo lấy từ ảnh mẫu tham khảo (m
 |---|---|---|
 | **Chân ngang** | chân và đầu mọi thân, mọi nét chéo; đỉnh trụ G; tay và gót & | nhọn |
 | **Chân đầu thân** | b d h k l, i j m n p r u ư, số 1; đầu trên của t và đ | nhọn **hai đầu**: mũi trái và đỉnh trên |
-| **Chân đứng ở đầu tay** (mỏ) | E F L T Z z, thanh giữa E F, đầu C G S s f, 2 3 5 7 | nhọn |
+| **Mỏ**: chân đứng ở đầu tay, và mọi đầu nét ở trên | E F L T Z z, thanh giữa E F, đầu C G S s, 2 3 5 7; đầu nét f r a c g 2 ? @ | nhọn |
 | **Móc** | ở chân: đuôi a c e t, C J R Q, y j, 3 5 9 (6 là 9 xoay), @ | nhọn |
-| **Thanh ngang (crossbar)** | f t e A H E F 4 đ Đ, tai g | **giữ nguyên, hai đầu vuông** |
+| **Thanh ngang (crossbar)** | f t e A H E F 4 đ Đ | **giữ nguyên, hai đầu vuông** |
 | **Tay chữ** | E F L T Z z 2 3 5 7 | giữ nguyên |
-| **Đầu nét ở trên** | a c r 2 ? | giữ nguyên, cắt cụt |
 | **Thân, vòng, vai, gót** | còn lại; kể cả gót b, đầu q, đỉnh A | giữ nguyên |
 
 Câu hỏi để phân: *bỏ bộ phận này đi, chữ còn đọc ra không?* Bỏ chân thì n vẫn là n. Bỏ thanh ngang thì t thành l. Vì vậy thanh ngang là nét.
@@ -58,12 +57,16 @@ Câu hỏi để phân: *bỏ bộ phận này đi, chữ còn đọc ra không?
 | Chân đứng đầu tay | phiến 50, vết cắn một phần tư vòng | mép ngoài thẳng đứng; mép trong cong một hơi tới mũi 9°, dài thêm 26 để bù mực |
 | Chân đầu thân | phiến có vết cắn tròn phía trên, đỉnh thân cắt phẳng | hai vết cắn, trên và dưới, gặp nhau ở mũi trái; vết trên chạy tiếp lên một đỉnh nhọn ở mép phải của thân, cao hơn đường đầu chữ 18 |
 | Đầu f | khối đậm 86 cắt vuông, cổ thắt còn 56 | vòm mảnh 44, mỏ chĩa xuống như C S E, tới mũi ở 600; cổ 86, gần bằng thân |
+| Đầu a c r 2 ? | khối 86–98 cắt vuông | mép ngoài gần như cũ, mép trong một hơi từ đỉnh lòng tới mũi; mỏ r sâu 132 như f |
+| Tai g | thanh ngang 50, cắt vuông | thẳng từ đỉnh vòng, mỏ sâu 132 |
 | Đầu t | thân 52 cắt phẳng, vai trái là vết cắn tròn | mép phải thẳng đứng; vết cắn đi một hơi từ thanh ngang tới mũi, cao thêm 26 |
 | Móc | nét 50, cắt phẳng | mép ngoài giữ nguyên; mép trong cong một hơi từ đáy lòng tới mũi, dài thêm 42 |
 
 **Vì sao f có mỏ chứ không vuốt ngang.** Xem 35 họ serif mã nguồn mở: các họ sắc nét (Gloock, Ortica Linear, Geist Serif, Bellefair, Oranienbaum) đều giữ vòm f mảnh rồi kết bằng một khối nêm, góc nhọn chĩa xuống. Không họ nào kéo một đầu f đậm thành mũi nằm ngang; chỉ Italiana để vòm tắt ngang, vì vòm của nó vốn là sợi tóc. Chân đầu thân nhọn hai đầu có ở Gloock và Viaoda Libre.
 
-**Phương án đang chờ duyệt.** `MO=1` thì đầu nét a c r 2 ? cũng thành mỏ nhọn như f. Mặc định vẫn cắt cụt như mẫu.
+**Tai g.** Ở mẫu, tai là thanh ngang nằm thấp hơn đỉnh vòng 16, nên mép trên có một góc gãy ngay chỗ gặp bụng. Các họ khác tránh góc này theo ba lối: mép trên đi thẳng từ đỉnh vòng (Nyght Serif, GFS Didot), uốn sóng xuống (Gupter), hất lên thành mũi (Ortica Linear, DM Serif Display, Kaisei Tokumin). Font này theo lối đầu: tai dày 50, đi thẳng từ đỉnh vòng, rồi kết bằng cái mỏ của r f, sâu 132.
+
+**Dấu và sừng** vẫn cắt phẳng. Chúng nhỏ, vuốt nhọn thì mất mực ở cỡ đọc.
 
 Mọi mũi đều là **một điểm thật**, không bo, không cắt. Muốn đổi độ sắc cho cả bộ thì sửa bốn số ở đầu `sources/parts.py`: góc mũi `TA` `WA`, độ cao vết cắn `SH` `sh`.
 

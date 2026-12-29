@@ -27,7 +27,7 @@ def parts_sheet(out, rows, s=.30, A=3):
                     if kk == k: im.paste(col[k], mask=ImageChops.logical_and(m, mask(geom.mv(p, build.LSB[n]), im.size, x, y, s * A)))
             x += (build.ADV[n] + 46) * s * A
     d = ImageDraw.Draw(im); f = ImageFont.truetype(LAB, 17 * A); x = 30 * A; y = im.size[1] - 46 * A
-    for c, t in ((col['chan'], 'Chân ngang, chân đầu thân: vuốt nhọn'), (col['canh'], 'Chân đứng ở đầu tay: vuốt nhọn'), (col['moc'], 'Móc ở chân: vuốt nhọn'), (col['thanh'], 'Thanh ngang (crossbar): giữ nguyên'), (col['tay'], 'Tay chữ: giữ nguyên'), ((26, 26, 26), 'Thân, vòng, đầu nét: giữ nguyên')):
+    for c, t in ((col['chan'], 'Chân ngang, chân đầu thân: vuốt nhọn'), (col['canh'], 'Mỏ ở đầu tay, đầu nét: vuốt nhọn'), (col['moc'], 'Móc ở chân: vuốt nhọn'), (col['thanh'], 'Thanh ngang (crossbar): giữ nguyên'), (col['tay'], 'Tay chữ: giữ nguyên'), ((26, 26, 26), 'Thân, vòng: giữ nguyên')):
         d.rectangle([x, y, x + 20 * A, y + 20 * A], fill=c); d.text((x + 28 * A, y - 1 * A), t, font=f, fill=(20, 20, 20)); x += d.textlength(t, font=f) + 58 * A
     im.resize((im.size[0] // A * 2 // 2, im.size[1] // A), Image.LANCZOS).save(out); print(out, im.size[0] // A)
 

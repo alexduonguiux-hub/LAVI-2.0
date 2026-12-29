@@ -98,7 +98,6 @@ def slot(x0, y0, x1, y1, r=None, k=E):
 
 
 GOC = bool(os.environ.get('GOC'))          # GOC=1: dựng đúng bản mẫu, chân phiến và móc cắt phẳng. Không có: chân vuốt. Mọi nét khác là cùng một dòng code
-MO = bool(os.environ.get('MO')) and not GOC      # thử: MO=1 thì đầu nét a c r 2 ? cũng là mỏ nhọn như f. Mặc định cắt cụt như mẫu
 EXT = 26                                   # chân đứng và móc: mũi nhọn dài hơn chân gốc chừng này, bù phần mực mất ở đầu
 RB = 24                                    # cung cắn của chân gốc
 

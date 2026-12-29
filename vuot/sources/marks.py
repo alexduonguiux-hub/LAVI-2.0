@@ -1,4 +1,4 @@
-"""Dấu tiếng Việt, sừng, đ. Dấu là nét, không phải chân: thon dần nhưng cắt phẳng, như đầu nét của chữ."""
+"""Dấu tiếng Việt, sừng, đ. Dấu là nét, không phải chân: thon dần nhưng cắt phẳng."""
 import unicodedata as ud
 from parts import *
 import caps, lower
@@ -24,7 +24,7 @@ BASE = {'i': 'dotlessi'}
 
 
 def horn(x, y, top, reach=88, w=74, root=58, corner=None):
-    """Sừng: rời chữ mỏng một nét mảnh ở (x, y), uốn lên, nở tới w, cắt phẳng ở đỉnh như đầu nét a c r."""
+    """Sừng: rời chữ mỏng một nét mảnh ở (x, y), uốn lên, nở tới w, cắt phẳng ở đỉnh như mọi dấu."""
     r = x + reach
     if corner:                                # mọc từ thân đứng: mép trong về đúng góc trên của thân, không để khe
         d = top - 42 - corner; return K(x - 8, y - root + 8).l(x, y - root + 8).c(x + reach * .62, y - root + 20, r, y - root + 74, r, top - 60).l(r, top).l(r - w, top).l(r - w, top - 42).c(r - w, top - 42 - d * .55, x + (reach - w) * .55, corner + d * .10, x, corner).l(x - 8, corner).p()
@@ -35,6 +35,7 @@ G = Tagged()
 G['ohorn'] = U(L['o'], horn(360, 490, 676, 104, root=50)); G['uhorn'] = U(lower.u_body, flag(lower.u2, X + OS, to=(lower.u2 + v + 24, 634)), horn(lower.u2 + v, 508, 676, 98, corner=X + OS))          # vết cắn trên của chân đầu thân chạy thẳng vào mép trong của sừng
 G['Ohorn'] = U(C['O'], horn(416, 642, 814, 114, 80, 52)); u_ = U(caps.u, claw(80, CAP, -1, -1, 80), claw(178, CAP, 1, -1, 86), claw(440, CAP, -1, -1, 74)); G['Uhorn'] = U(u_, horn(506, 650, 814, 110, 80, corner=CAP))
 xq = lower.xq
+GOC or tag('co', P((xq + v, 662), (xq + v, ASC + SPIKE), (xq + v - 14, ASC - 34, xq + 20, 668, xq - 50, 668), (xq - 50, 662)))
 G['dcroat'] = U(stem(xq, 60, 660, v), P((xq + v, 650), (xq + v, ASC + SPIKE), (xq + v - 14, ASC - 34, xq + 20, 668, xq - 50, 668), (xq - 50, 650)), lower.dbw, P((xq, 70), (xq, 50), (xq + 20, 0), (xq + v, 0), (xq + v, 70)), claw(xq + v, 0, 1, 1, sl, sh), bar(xq - 112, xq + v + 62, 618))
 G['Dcroat'] = U(C['D'], bar(16, 262, 332))
 CODE = {0x1A1: 'ohorn', 0x1B0: 'uhorn', 0x1A0: 'Ohorn', 0x1AF: 'Uhorn', 0x111: 'dcroat', 0x110: 'Dcroat'}
@@ -59,7 +60,7 @@ def compose(b, hat, tone):
             elif tone == 'grave': q.append(put(tone, ax - 150, y + 86 * s))
             else: q.append(put(tone, ax + (152 if tone == 'acute' else 150), y + (86 if tone == 'acute' else 72) * s))
         elif hat == 'horn': q.append(put(tone, ax - (14 if tone in ('hook', 'tilde') else 8), y))
-        else: i = b == 'i'; q.append(put(tone, ax + {'acute': 12, 'grave': -28 if i else -12}.get(tone, 0), y + (8 if i else 0), k))          # i: tránh đỉnh nhọn của thân
+        else: i = b == 'i'; q.append(put(tone, ax + {'acute': 12, 'grave': -28 if i else -12}.get(tone, 0), y + (8 if i and tone == 'grave' else 0), k))          # i: tránh đỉnh nhọn của thân
     return U(*q)
 
 

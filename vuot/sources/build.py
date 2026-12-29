@@ -163,6 +163,12 @@ def features(K_):
     for (a, b), v in sorted(K_.items()):
         A = '@R_' + a if a in rc else '[%s]' % a; B_ = ('@L_' + b) if b in lc else None if b in ('ohorn', 'uhorn', 'Ohorn', 'Uhorn') else '[%s]' % b
         if B_: g.append('pos %s %s %d;' % (A, B_, v))
+    for a in UP:                               # dấu chồm sang chữ hoa đứng trước, như ĩ sau N V: nới riêng cặp đó cho đủ FLOOR
+        for n, (b, r) in BASEOF.items():
+            if b not in LO: continue
+            if n not in edge: edge[n] = (pts_(n), cKDTree(pts_(n)))
+            v = K_.get((a, b), 0); d = near(a, n, v)
+            if d < FLOOR - 1.5: g.insert(1, 'enum pos @R_%s %s %d;' % (a, n, round((v + FLOOR - d) / 2) * 2))
     g.append('} kern;'); f.append('\n'.join(g)); return '\n'.join(f)
 
 
