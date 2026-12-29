@@ -1,5 +1,6 @@
 """Dấu tiếng Việt, sừng, đ. Dấu là nét, không phải chân: thon dần nhưng cắt phẳng."""
 import unicodedata as ud
+import numpy as np
 from parts import *
 import caps, lower
 C, L = caps.G, lower.G
@@ -32,27 +33,36 @@ def horn(x, y, top, reach=88, w=74, root=58, corner=None):
 
 
 
-def sung(r, top, w, x0, y0, x1, y1, st=40):
-    """Sừng: gốc mảnh, từ (x0, y0) dưới tới (x1, y1) trên, uốn ra phải, nở tới w rồi đứng thẳng lên, đầu cắt phẳng như mọi dấu."""
-    h, d, ix = top - st - y0, top - st - y1, r - w
-    return P((x0 - 16, y0 - 4), (x0, y0), (x0 + (r - x0) * .60, y0 + h * .03, r, y0 + h * .34, r, top - st), (r, top), (ix, top), (ix, top - st), (ix, y1 + d * .42, x1 + (ix - x1) * .62, y1 + d * .05, x1, y1), (x1 - 16, y1 - 4))
+def fit(p, ta, tb):
+    """Một cung bậc ba qua hai đầu của dãy điểm p, theo hai phương cho trước, sát dãy điểm nhất."""
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; t = s / s[-1]
+    for _ in range(12):
+        B = np.c_[(1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t * t, t ** 3]; R = p - np.outer(B[:, 0] + B[:, 1], p[0]) - np.outer(B[:, 2] + B[:, 3], p[-1])
+        a, b = np.linalg.lstsq(np.c_[np.outer(B[:, 1], ta).ravel(), -np.outer(B[:, 2], tb).ravel()], R.ravel(), rcond=None)[0]; c = np.array([p[0], p[0] + a * ta, p[-1] - b * tb, p[-1]])
+        d = 3 * ((1 - t) ** 2)[:, None] * (c[1] - c[0]) + 6 * ((1 - t) * t)[:, None] * (c[2] - c[1]) + 3 * (t * t)[:, None] * (c[3] - c[2]); t = np.clip(t + ((p - B @ c) * d).sum(1) / (d * d).sum(1), 0, 1); t[0], t[-1] = 0, 1
+    return c.tolist()
 
 
-def round_sung(cx, cy, rx, ry, reach, top, w, lo, hi):
-    """Sừng của o O: gốc nằm trên mép vòng, từ hi tới lo bán trục ngang."""
-    at = lambda q: (cx + rx * q, cy + ry * math.sqrt(1 - q * q)); return sung(cx + rx + reach, top, w, *at(lo), *at(hi))
+def sung(x0, y0, x1, top, w0, w1, a0=10, a1=80, h0=.62, h1=.58):
+    """Sừng: một nét bút. Đường xương đi từ gốc (x0, y0), nằm trong chữ, tới giữa nhát cắt (x1, top), rời chữ theo góc a0, tới đỉnh theo góc a1.
+    Nét dày w0 ở gốc, nở đều tới w1 ở đỉnh; đầu cắt ngang. Hai mép mỗi bên một cung, không có đoạn thẳng."""
+    u = lambda a: np.array([math.cos(math.radians(a)), math.sin(math.radians(a))]); A, B = np.array([x0, y0]), np.array([x1, top]); C1, C2 = A + u(a0) * (x1 - x0) * h0 / u(a0)[0], B - u(a1) * (top - y0) * h1
+    t = np.linspace(0, 1, 60)[:, None]; q = (1 - t) ** 3 * A + 3 * (1 - t) ** 2 * t * C1 + 3 * (1 - t) * t * t * C2 + t ** 3 * B; d = 3 * (1 - t) ** 2 * (C1 - A) + 6 * (1 - t) * t * (C2 - C1) + 3 * t * t * (B - C2)
+    d /= np.hypot(*d.T)[:, None]; n = np.c_[d[:, 1], -d[:, 0]]; s = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; w = (w0 + (w1 - w0) * s / s[-1])[:, None] / 2; e = []
+    for p in (q + n * w, q - n * w): p[-1] = p[-1] + (top - p[-1][1]) / u(a1)[1] * u(a1); e.append(fit(p, u(a0), u(a1)))
+    a, b = e; return P(tuple(a[0]), (*a[1], *a[2], *a[3]), tuple(b[3]), (*b[2], *b[1], *b[0]))
 
 
-MS, MSC, WS, WSC = 620, 766, 66, 72             # đầu sừng thường, hoa; bề rộng nhát cắt
-o_sung = lambda: round_sung(205, X / 2, 205, X / 2 + OS, 60, MS, WS, .885, .745)
+MS, MSC = 622, 768             # đầu sừng thường, hoa
+o_sung = lambda: sung(350, 432, 444, MS, 42, 64)
 G = Tagged()
 G['ohorn'] = U(L['o'], horn(360, 490, 676, 104, root=50)); G['uhorn'] = U(lower.u_body, flag(lower.u2, X + OS, to=(lower.u2 + v + 24, 634)), horn(lower.u2 + v, 508, 676, 98, corner=X + OS))          # vết cắn trên của chân đầu thân chạy thẳng vào mép trong của sừng
 G['Ohorn'] = U(C['O'], horn(416, 642, 814, 114, 80, 52)); u_ = U(caps.u, claw(80, CAP, -1, -1, 80), claw(178, CAP, 1, -1, 86), claw(440, CAP, -1, -1, 74)); G['Uhorn'] = U(u_, horn(506, 650, 814, 110, 80, corner=CAP))
 if not GOC:
     # sừng nối thấp ở sườn phải: thân ư giữ nguyên hình u, có đủ mũi; Ư giữ góc phẳng của đầu thân. Giữa thân và sừng là một khe trắng rõ
     LOG.clear(); G.clear(); [TAGS.pop(k, 0) for k in ('ohorn', 'uhorn', 'Ohorn', 'Uhorn')]; xs = lower.u2 + v
-    G['ohorn'] = U(L['o'], o_sung()); G['uhorn'] = U(L['u'], sung(xs + 114, MS, WS, xs, 400, xs, 454))
-    G['Ohorn'] = U(C['O'], round_sung(245, CAP / 2, 245, CAP / 2 + OS, 56, MSC, WSC, .85, .72)); G['Uhorn'] = U(caps.u, claw(80, CAP, -1, -1, 80), claw(178, CAP, 1, -1, 86), claw(440, CAP, -1, -1, 74), sung(506 + 122, MSC, WSC, 506, 530, 506, 586))
+    G['ohorn'] = U(L['o'], o_sung()); G['uhorn'] = U(L['u'], sung(xs - 14, 422, xs + 88, MS, 42, 64))
+    G['Ohorn'] = U(C['O'], sung(424, 560, 519, MSC, 45, 69)); G['Uhorn'] = U(caps.u, claw(80, CAP, -1, -1, 80), claw(178, CAP, 1, -1, 86), claw(440, CAP, -1, -1, 74), sung(492, 552, 602, MSC, 45, 69))
 xq = lower.xq
 GOC or tag('co', P((xq + v, 662), (xq + v, ASC + SPIKE), (xq + v - 18, ASC - 24, xq + 28, 671, xq - 50, 668), (xq - 50, 662)))
 G['dcroat'] = U(stem(xq, 60, 660, v), P((xq + v, 650), (xq + v, ASC + SPIKE), (xq + v - 18, ASC - 24, xq + 28, 671, xq - 50, 668), (xq - 50, 650)), lower.dbw, P((xq, 70), (xq, 50), (xq + 20, 0), (xq + v, 0), (xq + v, 70)), claw(xq + v, 0, 1, 1, sl, sh), bar(xq - 112, xq + v + 62, 618))

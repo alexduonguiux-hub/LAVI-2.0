@@ -107,7 +107,7 @@ Chuẩn trắng là hai chữ o cạnh nhau. Hai chữ không dấu không gần
 
 - Dấu là **nét**, không phải chân: thon dần nhưng đầu cắt phẳng.
 - Trên mũ: sắc và hỏi bên phải, huyền bên trái, ngã đứng giữa phía trên. Trên trăng: mọi thanh đứng giữa.
-- **Sừng**: gốc mảnh, uốn ra phải, nở tới 66 (hoa 72) rồi đứng thẳng, đầu cắt phẳng. Đầu sừng ở 620 thường, 766 hoa, thấp hơn đầu b d h và dưới mái dấu thanh. **Nối thấp ở sườn phải, không nối ở đỉnh**: ư nối ở 400–454, Ư ở 530–586, ơ Ơ ở vai vòng (.72 đến .88 bán trục ngang). Nhờ vậy ư giữ nguyên hình u với đủ mũi đầu thân, Ư giữ góc phẳng, và giữa thân với sừng luôn có một khe trắng 48–50. Nối sát đỉnh thì sừng dính vào mũi, thành cục.
+- **Sừng là một nét bút**: đường xương rời chữ gần nằm ngang (10°), uốn lên và tới đỉnh hơi ngả ra ngoài (80°), cùng hướng với dấu sắc. Nét dày 42 ở gốc, nở đều tới 64 ở đỉnh (hoa 45 tới 69); mỗi mép một cung, không có đoạn thẳng, không chỗ nào phình. Đầu cắt phẳng như mọi dấu, ở 622 thường, 768 hoa. **Nối thấp ở sườn phải, không nối ở đỉnh**: ư nối quanh 425, Ư quanh 555, ơ Ơ ở vai vòng. Nhờ vậy ư giữ nguyên hình u với đủ mũi đầu thân, Ư giữ góc phẳng, và giữa thân với sừng luôn có khe trắng. Nối sát đỉnh thì sừng dính vào mũi, thành cục.
 - đ bỏ mũi trái để nhường chỗ cho thanh ngang hai đầu vuông; phía trên thanh là một đỉnh nhọn như đầu t.
 - Gõ dấu rời hay dựng sẵn đều ra cùng một chữ.
 
