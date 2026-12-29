@@ -53,14 +53,14 @@ def compose(b, hat, tone):
     if hat in ('circumflex', 'breve'): q.append(put(hat, ax, y))
     if tone == 'dot': q.append(mv(M['dot'], BX[b], -GAPL - 50 - (0 if up else 6)))
     elif tone:
-        k = .86 if b in 'iI' and tone == 'tilde' else 1.
+        k = (.80 if b == 'i' else .86) if b in 'iI' and tone == 'tilde' else 1.
         if hat == 'breve': q.append(put(tone, ax, y + (HT['breve'] * s) + GAPM - (14 if tone in ('acute', 'grave') else 6)))
         elif hat == 'circumflex':
             if tone == 'tilde': q.append(put(tone, ax, y + HT[hat] * s + GAPM - 4))
             elif tone == 'grave': q.append(put(tone, ax - 150, y + 86 * s))
             else: q.append(put(tone, ax + (152 if tone == 'acute' else 150), y + (86 if tone == 'acute' else 72) * s))
         elif hat == 'horn': q.append(put(tone, ax - (14 if tone in ('hook', 'tilde') else 8), y))
-        else: i = b == 'i'; q.append(put(tone, ax + {'acute': 12, 'grave': -28 if i else -12}.get(tone, 0), y + (8 if i else 0), k))          # i: tránh đỉnh nhọn của thân
+        else: i = b == 'i'; q.append(put(tone, ax + {'acute': 12, 'grave': -28 if i else -12, 'tilde': 6 if i else 0}.get(tone, 0), y + (8 if i else 0), k))          # i: tránh đỉnh nhọn của thân
     return U(*q)
 
 
