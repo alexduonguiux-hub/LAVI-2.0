@@ -6,6 +6,8 @@ def _(name, p): G[name] = p; return p
 
 
 XO = X + OS; F = (sl, sl)
+CUT = 44                       # elip lòng của b d p q n h m u thò vào sau thân chừng này: thân giữ mép thẳng, chỗ bụng rời thân còn một nét mảnh
+AY = 300                       # vòm n h m bắt đầu cong từ đây
 RI = 91                        # nửa lòng của vòm n h m u = nửa lòng o trừ phần cắt vào thân
 
 
@@ -17,6 +19,7 @@ def st(x, y0=0, top=None, foot=F, w=v, L=sl, head=None):
 def arch(x, r=RI, w=v, top=XO, down=0, n=0):
     """Vòm: x = mép phải của thân nó mọc ra. Lòng là nửa trên của lòng o; mép ngoài rời thân bằng một nét mảnh rồi nở tới thân phải."""
     xi = x + 2 * r; xo = xi + w; pk = x + r + 18; ti = top - H - 5
+    if not GOC: return D(K(x - 30, 440).l(*((x - 26, 460) if n else (x - 30, 492, x, 492))).c(*((x + 14, 516) if n else (x + 28, 528)), x + 60, top, pk, top).c(pk + 96, top, xo, 484, xo, 340).l(xo, down).l(x - 30, down).p(), U(I(slot(x - CUT, 2 * AY - ti, xi, ti), box(x, AY, xi, ti)), box(x, down - 1, xi, AY)), box(x - 40, down - 1, x, 440))          # lòng: nửa trên của elip bụng b, thân cắt mất phần trái
     return K(x - 30, 440).l(*((x - 26, 460) if n else (x - 30, 492, x, 492))).c(*((x + 14, 516) if n else (x + 28, 528)), x + 60, top, pk, top).c(pk + 96, top, xo, 498, xo, 380).l(xo, down).l(xi, down).l(xi, ti - 104).vh(x + r, ti).hv(x, ti - 104).l(x, 400).l(x - 30, 400).p()
 
 
@@ -24,7 +27,7 @@ def arch(x, r=RI, w=v, top=XO, down=0, n=0):
 _('n', U(st(74, top=XO), arch(74 + v), stem(74 + v + 2 * RI, 0, 300, v, foot=F, h=sh)))
 _('h', U(st(74, top=ASC), arch(74 + v), stem(74 + v + 2 * RI, 0, 300, v, foot=F, h=sh)))
 p2 = 74 + v + 2 * RI
-_('m', U(st(74, top=XO), arch(74 + v), arch(p2 + v, n=1), stem(p2, 0, 300, v, foot=F, h=sh), stem(p2 + v + 2 * RI, 0, 300, v, foot=F, h=sh)))
+_('m', U(st(74, top=XO), arch(74 + v), arch(p2 + v, n=1), stem(p2, 0, 300, v, foot=F, h=sh), box(p2 + 40, 290, p2 + v, 300 if GOC else 455), stem(p2 + v + 2 * RI, 0, 300, v, foot=F, h=sh)))
 _('l', st(74, top=ASC))
 _('dotlessi', st(74, top=XO))
 dot = K(82, 612).l(134, 612).hv(188, 664, .60).vh(134, 716, .60).l(82, 716).hv(28, 664, .60).vh(82, 612, .60).p() if GOC else disc(110, 616 + DOT / 2)
@@ -35,7 +38,9 @@ ear = K(164, 380).c(164, 446, 186, 505, 234, 505).c(276, 505, 306, 470, 314, 424
 GOC or tag('canh', box(228, 420, 316, XO + 2)); _('r', U(st(74, top=XO, foot=(sl, so)), ear))
 u2 = 74 + v + 2 * RI
 ub = K(74, 440).l(74, 156).c(74, 44, 134, -OS, 232, -OS).c(282, -OS, 318, 10, u2, 50).l(400, 60).l(400, 140).l(74 + v + 2 * RI, 150).vh(74 + v + RI, -OS + H + 14).hv(74 + v, 150).l(74 + v, 440).p()
-u_body = U(stem(74, 156, XO - FLAG + 6, v), flag(74, XO), ub, stem(u2, 60, XO - FLAG + 6, v), P((u2, 70), (u2, 50), (u2 + 20, 0), (u2 + v, 0), (u2 + v, 70)), claw(u2 + v, 0, 1, 1, sl, sh))          # u chưa có chân đầu thân bên phải: ư nối sừng vào chỗ đó
+if not GOC:
+    ub = D(K(74, 440).l(74, 196).c(74, 60, 134, -OS, 232, -OS).c(282, -OS, 318, 10, u2, 50).l(400, 60).l(400, 440).p(), U(I(slot(74 + v, 46, u2 + CUT, 2 * 240 - 46), box(74 + v, 0, u2, 240)), box(74 + v, 239, u2, 441)))
+u_body = U(stem(74, 156 if GOC else 196, XO - FLAG + 6, v), flag(74, XO), ub, stem(u2, 60, XO - FLAG + 6, v), P((u2, 70), (u2, 50), (u2 + 20, 0), (u2 + v, 0), (u2 + v, 70)), claw(u2 + v, 0, 1, 1, sl, sh))          # u chưa có chân đầu thân bên phải: ư nối sừng vào chỗ đó
 _('u', U(u_body, flag(u2, XO)))
 
 # ---- o và bụng: mép ngoài là elip, lòng là khe
@@ -45,7 +50,7 @@ _('o', D(oval(0, -OS, ox, XO), oi))
 
 def bowl(x):
     """Bụng quay phải, x = mép phải của thân. Nửa phải là đúng nửa phải của o; hai chỗ rời thân mỏng một nét mảnh."""
-    xo = x + ox - vo; cx = xo - ox / 2; lo = slot(x, 36, xo - vo, XO - H - 2, 103)
+    xo = x + ox - vo; cx = xo - ox / 2; lo = slot(x, 36, xo - vo, XO - H - 2, 103) if GOC else I(slot(x - CUT, 36, xo - vo, XO - H - 2), box(x, 0, xo, XO))
     out = (K(x - 30, 50).l(x - 30, 490).l(x, 490).c(x + 28, 526, x + 58, XO, cx + 6, XO).hv(xo, X / 2, .56, E).vh(cx, -OS).c(x + 56, -OS, x + 26, 12, x, 50).p())
     return D(out, lo)
 
@@ -66,17 +71,18 @@ _('q', U(stem(xq, DESC, 450, v, foot=(so - 4, sl), h=sh), qs, dbw))
 
 # ---- c e
 cc = K(355, 210).c(355, 64, 296, -OS, 202, -OS).hv(0, X / 2, .575).vh(190, XO, .585).c(288, XO, 350, 494, 350, 366)
-cc = (cc.l(350, 336).c(336, 414, 288, XO - H - 3, 184, XO - H - 3) if not GOC else cc.l(350, 362).l(264, 362).l(264, 416).c(264, 470, 236, XO - H - 3, 184, XO - H - 3))
-cc = cc.hv(vo, 400).l(vo, 170).vh(208, 46).com(355, 306, 210, 268, 46, 306, 110).p()
+tc = pole(vo, X / 2, 350, XO - H - 3, 89); bc = pole(vo, X / 2, 355, 46, 111); be = pole(vo, X / 2, 374, 46, 111)          # đỉnh lòng c, đáy lòng c, đáy lòng e
+cc = (cc.l(350, 336).c(336, 414, tc + .60 * (350 - tc), XO - H - 3, tc, XO - H - 3) if not GOC else cc.l(350, 362).l(264, 362).l(264, 416).c(264, 470, 236, XO - H - 3, 184, XO - H - 3))
+cc = (cc.hv(vo, 400).l(vo, 170) if GOC else cc.hv(vo, X / 2, BX, BY)).vh(208 if GOC else bc, 46, *(() if GOC else (BY, BX))).com(355, 306, 210, 268, 46, 306, 110).p()
 GOC or tag('canh', box(262, 334, 352, 520)); _('c', cc)
-eo = K(374, 210).c(374, 64, 312, -OS, 206, -OS).hv(0, X / 2, .575).vh(190, XO, .585).c(306, XO, 369, 446, 369, 312).l(369, 291).l(vo, 291).l(vo, 170).vh(210, 46).com(374, 324, 210, 282, 46, 324, 110).p()
-ei = K(vo, 341).l(240, 341).hv(273, 374).l(273, 412).vh(190, XO - H - 2).hv(vo, 404).p()
+eo = K(374, 210).c(374, 64, 312, -OS, 206, -OS).hv(0, X / 2, .575).vh(190, XO, .585).c(306, XO, 369, 464, 369, 341).l(369, 291).l(vo, 291).l(vo, 170 if GOC else X / 2).vh(210 if GOC else be, 46, *(() if GOC else (BY, BX))).com(374, 324, 210, 282, 46, 324, 110).p()
+ei = K(vo, 341).l(240, 341).hv(273, 374).l(273, 412).vh(190, XO - H - 2).hv(vo, 404).p() if GOC else I(slot(vo, 36, 284, XO - H - 2), box(0, 341, 400, XO))
 _('e', U(D(eo, ei), bar(vo, 369, 291)))
 
 # ---- a
-hd = (K(12, 336).c(26, 414, 74, XO - H - 2, 178, XO - H - 2) if not GOC else K(12, 362).l(104, 362).l(104, 416).c(104, 470, 134, XO - H - 2, 178, XO - H - 2)).hv(249, 430).l(249, 60).l(339, 60).l(339, 392).c(339, 498, 276, XO, 180, XO).c(76, XO, 12, 490, 12, 362).p()
+hd = (K(12, 336).c(26, 414, 74, XO - H - 2, 178, XO - H - 2) if not GOC else K(12, 362).l(104, 362).l(104, 416).c(104, 470, 134, XO - H - 2, 178, XO - H - 2)).hv(249, 430 if GOC else 392, *(() if GOC else (BX, BY))).l(249, 60).l(339, 60).l(339, 392).c(339, 498, 276, XO, 180, XO).c(76, XO, 12, 490, 12, 362).p()
 ab = soft([(256, 372, 204), (97, 283, 217), (0, 132, 270), (138, -OS, 0)], g2=8); ai = soft([(172, 54, 180), (95, 150, 90), (256, 322, 32)], g2=8)
-bl = K(256, 372).s(ab).c(190, -OS, 224, 12, 258, 58).l(300, 58).l(300, 140).l(249, 140).vh(172, 54).s(ai).p()
+bl = K(256, 372).s(ab).c(190, -OS, 224, 12, 258, 58).l(300, 58).l(300, 140).l(249, 140).vh(172, 54).s(ai).p() if GOC else K(256, 372).s(ab).c(190, -OS, 224, 12, 258, 58).l(300, 58).l(300, 140).l(249, 140).l(249, 96).c(232, 72, 206, 54, 172, 54).s(ai).p()
 tl = K(249, 130).l(249, 58).l(258, 58).c(284, 16, 312, -OS, 354, -OS).c(410, -OS, 447, 30, 447, 104).moc(447, 398, 196, 369, 42).hv(339, 96).l(339, 160).l(249, 160).p()
 GOC or tag('canh', box(10, 334, 104, 520)); _('a', U(hd, bl, tl))
 
@@ -87,6 +93,8 @@ lp = K(134, DESC).l(300, DESC).c(396, DESC, 450, -134, 450, -52).c(450, 34, 394,
 li = K(142, DESC + H).l(284, DESC + H).c(338, DESC + H, 374, -122, 374, -77).c(374, -34, 346, -1, 300, -1).l(128, -1).c(80, -1, 54, -34, 54, -76).c(54, -124, 86, DESC + H, 142, DESC + H).p()
 # tai: mẫu là thanh ngang gắn vào bụng, chỗ gặp có góc gãy. Bản nhọn: mép trên đi thẳng từ đỉnh vòng, kết bằng đúng cái mỏ của r f
 er = lambda: bar(300, 464, X - H) if GOC else P((223, XO), (492, XO), (492, 424), (484, 472, 452, XO - H, 404, XO - H), (223, XO - H))
+if not GOC:
+    lp = K(224, DESC).hv(450, -54).vh(250, 91).l(150, 91).l(150, 36).l(90, 36).c(34, 20, 0, -28, 0, -78).vh(224, DESC).p(); li = slot(54, DESC + H, 376, -1)
 GOC or tag('canh', box(404, 420, 494, XO + 2)); _('g', U(gb, lk, D(lp, li), er()))
 
 # ---- f t
@@ -103,9 +111,9 @@ GOC or tag('co', box(60, X + 1, 180, TT + 2)); _('t', U(tb, tt, bar(0, 320, X - 
 # ---- s
 to = soft([(158, XO, 180), (6, 430, 270), (122, 250, 318), (242, 102, 270), (172, 35, 180)], g2=8)
 bo = soft([(178, -OS, 0), (319, 128, 90), (214, 299, 138), (84, 452, 90), (158, XO - H - 2, 0)], g2=8)
-from caps import turn
-s_ = K(158, XO).s(to).om(0, 52, 194, 0, r=20).l(44, 0).c(84, 0, 118, -OS, 178, -OS).s(bo); xt, yt = s_.e
-_('s', P(*s_.q, *turn(K(297, X).mo(247, 353, xt, yt, r=20).q), (256, X), (220, X, 202, XO, 158, XO)))
+from caps import turn, back
+s_ = K(158, XO).s(to).om(0, 52, 194, 0 if GOC else VAI, r=20); s_ = (s_.l(44, 0).c(84, 0, 118, -OS, 178, -OS) if GOC else s_.c(*back(178, -OS, 0, VAI))).s(bo); xt, yt = s_.e
+_('s', P(*s_.q, *turn(K(297, X if GOC else X - VAI).mo(247, 353, xt, yt, r=20).q), *(((256, X), (220, X, 202, XO, 158, XO)) if GOC else (back(158, XO, 297, X - VAI),))))
 
 # ---- nét chéo
 from caps import vee

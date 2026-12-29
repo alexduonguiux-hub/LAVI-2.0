@@ -12,6 +12,28 @@ VO, vo = 117, 105             # sườn vòng: hoa, thường
 DV, DT = 96, 57               # nét chéo hoa: đậm, mảnh (đo vuông góc)
 dv, dt = 88, 55               # nét chéo thường
 E = .5523                     # tay nắm của elip thật
+BX, BY = .68, .60             # lòng chữ: elip bầu hai đầu. Tay nắm ở đỉnh và đáy (elip thật .5523) dài hơn cho đầu đầy; sườn vẫn cong, không có đoạn thẳng nào
+
+
+
+def bau(rx, ry):
+    """Tay nắm ngang, dọc của lòng có hai bán trục rx, ry. Lòng càng cao so với rộng thì càng bầu; lòng gần tròn (B R, vòng dưới g) chỉ nhỉnh hơn elip thật, bầu nữa là hoá vuông."""
+    t = min(1, max(0, (max(rx, ry) / min(rx, ry) - 1) / 1.1)) * (1 if ry > rx else .3); return .575 + (BX - .575) * t, E + (BY - E) * t
+
+
+def pole(xl, cy, xb, yp, d, k=.60):
+    """Chỗ đặt đỉnh (đáy) lòng của c e C G: bên này là cung lòng chung từ sườn (xl, cy), bên kia đi ra mỏ ở xb. d = tay nắm phía mỏ cách đỉnh bao xa theo chiều đứng. Đặt sao cho độ cong hai bên đỉnh bằng nhau."""
+    s = k * math.sqrt((1 - BY) * abs(yp - cy) / d); return (BX * xl + s * xb) / (BX + s)
+
+
+def vai(x0, y0, x1, y1):
+    """Vai mỏ của C G S s: từ đỉnh vòng (x0, y0) tới góc mỏ (x1, y1), một cung lồi duy nhất, thoải dần rồi tới góc. Không võng, không nằm ngang. Trả về đoạn cong."""
+    d, h = x1 - x0, y0 - y1; return (x0 + .38 * d, y0, x1 - .31 * d, y1 + .60 * h, x1, y1)
+
+
+VAI = 9                       # góc mỏ thấp hơn đường hoa (đường x) chừng này cho cung lồi có chỗ xuống
+
+
 # ---------------------------------------------------------------- chân vuốt
 SL, sl = 90, 70               # chân vươn từ mép thân: hoa, thường
 SO, so = 134, 120             # chân kéo dài về phía hở (F P L r f p q)
@@ -92,7 +114,8 @@ def oval(x0, y0, x1, y1, k=E):
 
 
 def slot(x0, y0, x1, y1, r=None, k=E):
-    """Lòng chữ: hai vách thẳng đứng, hai đầu là nửa oval cao r."""
+    """Lòng chữ: elip trọn. Bản mẫu (GOC): hai vách thẳng đứng, hai đầu là nửa oval cao r."""
+    if not GOC: x, y = (x0 + x1) / 2, (y0 + y1) / 2; a, b = bau(x1 - x, y1 - y); return K(x, y0).hv(x1, y, a, b).vh(x, y1, b, a).hv(x0, y, a, b).vh(x, y0, b, a).p()
     x = (x0 + x1) / 2; r = (x1 - x0) / 2 if r is None else r
     return K(x, y0).hv(x1, y0 + r, k).l(x1, y1 - r).vh(x, y1, k).hv(x0, y1 - r, k).l(x0, y0 + r).vh(x, y0, k).p()
 

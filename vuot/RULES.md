@@ -41,9 +41,13 @@ Câu hỏi để phân: *bỏ bộ phận này đi, chữ còn đọc ra không?
 | Chéo đậm / mảnh, đo vuông góc | 96 / 57 | 88 / 55 | |
 | Thân mảnh N U / M trái | 66 / 60 | | |
 
-- **Vòng**: ngoài là elip thật (O 490 × 732, o 410 × 572). Lòng là khe vách đứng, hai đầu nửa oval. Độ tương phản nằm ở chỗ lệch giữa hai hình này.
-- **D** là nửa phải của O. **b d p q** là nửa phải của o. Vòm **n h m u** dùng lại cung của lòng o.
-- **B P R**: ngoài nửa elip, lòng khe thẳng bo góc 104–114.
+- **Vòng**: ngoài là elip thật (O 490 × 732, o 410 × 572).
+- **Lòng**: elip bầu hai đầu, không có đoạn vách thẳng nào. (Mẫu dùng khe vách đứng bo hai đầu; bước sau đã bỏ.) Tay nắm ở đỉnh và đáy .68, ở sườn .60; elip thật là .55. Lòng càng cao so với rộng thì càng bầu: từ 2,1 lần trở lên lấy trọn mức trên, lòng gần tròn như B R thì .58 / .55, bầu nữa là hoá vuông.
+- **Lòng hở** c e C G: nửa trái là đúng cung lòng của o O; nửa phải đi ra mỏ. Đỉnh và đáy lòng đặt ở chỗ độ cong hai bên bằng nhau, nên lệch phải 15–35 so với đỉnh ngoài.
+- **Lòng dính thân** b d p q n h m u: elip thò 44 vào sau thân. Thân giữ mép thẳng, chỗ bụng rời thân còn một nét mảnh, gặp nhau thành góc gọn. Vòm n h m cong từ 300, đáy u từ 240.
+- **Vai mỏ** C G S s: từ đỉnh vòng tới góc mỏ là một cung lồi duy nhất, góc thấp hơn đường hoa (đường x) 9. Không võng, không nằm ngang. Chân dưới của S s là hình đó xoay nửa vòng.
+- **D** là nửa phải của O. **b d p q** là nửa phải của o.
+- **B P R**: ngoài nửa elip, lòng cũng nửa elip theo luật lòng ở trên.
 - **X x**: mỗi nét chéo mảnh là hai nửa song song, so le 30–39 ở chỗ cắt. Mắt nối lại thành một nét thẳng.
 - **R**: chân là một thân đứng rơi từ bụng, đuôi hất lên.
 - **Dấu chấm** là hình tròn, một cỡ 122 (1,36 thân thường) cho i j . : ; ! ? … · và đầu dấu phẩy, dấu nháy. Dấu nặng 100. Ở mẫu chấm i dẹt nằm ngang, chấm ! ? dẹt đứng.
@@ -69,7 +73,7 @@ Câu hỏi để phân: *bỏ bộ phận này đi, chữ còn đọc ra không?
 
 **Tai g.** Ở mẫu, tai là thanh ngang nằm thấp hơn đỉnh vòng 16, nên mép trên có một góc gãy ngay chỗ gặp bụng. Các họ khác tránh góc này theo ba lối: mép trên đi thẳng từ đỉnh vòng (Nyght Serif, GFS Didot), uốn sóng xuống (Gupter), hất lên thành mũi (Ortica Linear, DM Serif Display, Kaisei Tokumin). Font này theo lối đầu: tai dày 50, đi thẳng từ đỉnh vòng, rồi kết bằng cái mỏ của r f, sâu 132.
 
-**Dấu và sừng** vẫn cắt phẳng. Chúng nhỏ, vuốt nhọn thì mất mực ở cỡ đọc.
+**Dấu** vẫn cắt phẳng. Chúng nhỏ, vuốt nhọn thì mất mực ở cỡ đọc. **Sừng** thì nhọn, xem mục 6.
 
 **Đỉnh nhọn phải cao hơn.** Mũi có ít mực nên mắt đọc nó thấp hơn chỗ nó kết thúc. Để đúng đường đầu chữ thì trông hụt. Cách chỉnh: làm nhoè chữ như ở cỡ đọc, tìm độ cao mà đỉnh còn đậm một nửa, rồi nâng mũi và làm đầy vai tới khi bằng bản mẫu.
 
@@ -82,6 +86,7 @@ Câu hỏi để phân: *bỏ bộ phận này đi, chữ còn đọc ra không?
 | t | 669 | 713 | 44 |
 | Gót b G | 0 | −30 | 30 |
 | Đầu q | 540 | 578 | 38 |
+| Sừng ơ ư / Ơ Ư | 676 / 814 | 704 / 838 | 28 / 24 |
 
 Trong các họ đã xem, số 1 đỉnh nhọn cũng cao hơn số 0: Gloock, Fraunces, Imbue, Caudex.
 
@@ -103,7 +108,7 @@ Chuẩn trắng là hai chữ o cạnh nhau. Hai chữ không dấu không gần
 
 - Dấu là **nét**, không phải chân: thon dần nhưng đầu cắt phẳng.
 - Trên mũ: sắc và hỏi bên phải, huyền bên trái, ngã đứng giữa phía trên. Trên trăng: mọi thanh đứng giữa.
-- Sừng mỏng ở gốc, nở lên đầu, cắt phẳng. Đỉnh 676 thường, 814 hoa. Ở ư, vết cắn trên của chân đầu thân chạy thẳng vào mép trong của sừng; ở Ư mép trong về đúng góc trên của thân.
+- **Sừng là một nêm cong nhọn**, cùng kiểu mũi đầu thân: mép phải đứng, mép trong là một vết cắn. Gốc dày 57–64, gần một nét mảnh. Mũi ở 704 thường, 838 hoa. ơ Ơ mọc từ mép vòng, khoảng .5 đến .7 bán trục ngang. ư: vết cắn trên của đầu thân đi một hơi từ mũi trái tới mũi sừng, không có hai mũi chen nhau. Ư: mặt trên của chân chạy ngang rồi cong lên mũi.
 - đ bỏ mũi trái để nhường chỗ cho thanh ngang hai đầu vuông; phía trên thanh là một đỉnh nhọn như đầu t.
 - Gõ dấu rời hay dựng sẵn đều ra cùng một chữ.
 

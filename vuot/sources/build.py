@@ -59,7 +59,7 @@ nd = D(box(50, 0, 390, CAP), box(90, 40, 350, CAP - 40)); GL['.notdef'] = nd; AD
 CMB = {}
 for u, m in marks.CMB.items():
     n = m + 'comb'; UNI[ord(u)] = n; ADV[n] = 0; CMB[u] = n
-    GL[n] = mv(mv(marks.M[m], -230, X + 76 if m != 'dot' else -112), 0) if m != 'horn' else mv(marks.horn(360, 490, 676, 104, root=50), -426)
+    GL[n] = mv(mv(marks.M[m], -230, X + 76 if m != 'dot' else -112), 0) if m != 'horn' else mv(marks.horn(360, 490, 676, 104, root=50) if marks.GOC else marks.round_horn(205, 270, 205, 286, 52, marks.MS), -426)
 
 # ---------------------------------------------------------------- kerning: khoảng trắng giữa hai chữ
 STEP = 5; YS = np.arange(DESC, CAP + 130, STEP)

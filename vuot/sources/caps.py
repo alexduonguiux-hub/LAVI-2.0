@@ -12,10 +12,17 @@ def turn(q):
     pts = [a[-2:] for a in q]; return [pts[i - 1] if len(q[i]) == 2 else (*q[i][2:4], *q[i][0:2], *pts[i - 1]) for i in range(len(q) - 1, 0, -1)]
 
 
+def back(x0, y0, x1, y1):
+    """Vai mỏ đi ngược: từ góc mỏ về đỉnh vòng."""
+    a = vai(x0, y0, x1, y1); return (a[2], a[3], a[0], a[1], x0, y0)
+
+
 def lobe(x, y0, y1, xo, xi, t=H, rx=None, r=None):
     """Bụng B D P R: ngoài là nửa elip, lòng là khe thẳng bo hai góc."""
     cy = (y0 + y1) / 2; rx = rx or 235; r = r or 112; c = xo - rx
     out = K(x, y0).l(c, y0).hv(xo, cy).vh(c, y1).l(x, y1).p()
+    ci = c - 14
+    if not GOC: a, b = bau(xi - ci, y1 - t - cy); return out, K(x - 1, y0 + t).l(ci, y0 + t).hv(xi, cy, a, b).vh(ci, y1 - t, b, a).l(x - 1, y1 - t).p()
     inn = K(x - 1, y0 + t).l(xi - r, y0 + t).hv(xi, y0 + t + r).l(xi, y1 - t - r).vh(xi - r, y1 - t).l(x - 1, y1 - t).p()
     return out, inn
 
@@ -44,18 +51,25 @@ leg = (K(246, 309).hv(330, 214, .60).l(330, 104).vh(440, -OS).hv(546, 110).moc(5
 _('R', U(D(o1, i1), leg, stem(92, 0, CAP, foot=(SL, 80), head=(SL, 0))))
 
 # ---- U J
-u = K(80, CAP).l(80, 226).vh(297, -OS, .60).hv(506, 226, .60).l(506, CAP).l(506 - VT, CAP).l(506 - VT, 210).vh(309, H + 1, .64, .60).hv(178, 210, .60, .64).l(178, CAP).p()
+kv0 = (BY, BX)
+u = K(80, CAP).l(80, 226).vh(297, -OS, .60).hv(506, 226, .60).l(506, CAP).l(506 - VT, CAP).l(506 - VT, 210 if GOC else 262).vh(309, H + 1, *((.64, .60) if GOC else kv0)).hv(178, 210 if GOC else 262, *((.60, .64) if GOC else (BX, BY))).l(178, CAP).p()
 _('U', U(u, claw(80, CAP, -1, -1, 80), claw(178, CAP, 1, -1, 86), claw(440, CAP, -1, -1, 74), claw(506, CAP, 1, -1, 86)))
-j = K(230 + 92, CAP).l(322, 160).vh(166, -OS).hv(0, 156).moc(0, 55, 338, 142, 61).hv(228, 160).l(230, CAP).p()
+j = K(230 + 92, CAP).l(322, 160).vh(166, -OS).hv(0, 156).moc(0, 55, 338, 142, 61).hv(228 if GOC else 230, 160 if GOC else 214, *((E, E) if GOC else (BX, BY))).l(230, CAP).p()
 _('J', U(j, claw(230, CAP, -1, -1, 190), claw(322, CAP, 1, -1, 74)))
 
 # ---- C G S: đầu trên là cánh vuốt, đầu dưới của C là nét mảnh vuốt lên
 TI = CAP + OS - H - 2          # đỉnh lòng của vòng hoa
-c = (K(427, 275).c(427, 90, 350, -OS, 238, -OS).hv(0, CAP / 2).vh(226, CAP + OS).c(274, CAP + OS, 312, CAP, 360, CAP).l(419, CAP).mo(369, 466, 228, TI)
-     .hv(VO - 2, 512).l(VO - 2, 210).vh(248, 54).com(427, 381, 275, 330, 54, 381, 120).p())
+t1, b1, t2, b2 = (232, 248, 232, 230) if GOC else (pole(VO - 2, CAP / 2, 419, TI, 112), pole(VO - 2, CAP / 2, 427, 54, 142), pole(VO, CAP / 2, 429, TI, 112), pole(VO, CAP / 2, 352, 44, .45 * 146))
+ko, kv = ((E, E), (E, E)) if GOC else ((BX, BY), (BY, BX))
+c = (K(427, 275).c(427, 90, 350, -OS, 238, -OS)
+     .hv(0, CAP / 2).vh(226 if GOC else 242, CAP + OS))
+c = ((c.c(274, CAP + OS, 312, CAP, 360, CAP).l(419, CAP) if GOC else c.c(*vai(242, CAP + OS, 419, CAP - VAI))).mo(369, 466, 228 if GOC else t1, TI)
+     .hv(VO - 2, 512 if GOC else CAP / 2, *ko).l(VO - 2, 210 if GOC else CAP / 2).vh(b1, 54, *kv).com(427, 381, 275, 330, 54, 381, 120).p())
 _('C', c)
-g = (K(352, 190).l(384, 190).l(384, 76).l(362, 76).c(336, 36, 290, -OS, 222, -OS).hv(0, CAP / 2).vh(226, CAP + OS).c(276, CAP + OS, 318, CAP, 368, CAP).l(429, CAP).mo(379, 466, 232, TI)
-     .hv(VO, 512).l(VO, 190).vh(230, 44).hv(352, 190).p())
+g = (K(352, 190).l(384, 190).l(384, 76).l(362, 76).c(336, 36, 290, -OS, 222, -OS)
+     .hv(0, CAP / 2).vh(226 if GOC else 246, CAP + OS))
+g = ((g.c(276, CAP + OS, 318, CAP, 368, CAP).l(429, CAP) if GOC else g.c(*vai(246, CAP + OS, 429, CAP - VAI))).mo(379, 466, t2, TI)
+     .hv(VO, 512 if GOC else CAP / 2, *ko).l(VO, 190 if GOC else CAP / 2).vh(b2, 44, *kv).hv(352, 190, *((E, E) if GOC else (.60, .55))).p())
 _('G', U(g, P((352, 76), (368, 76), (412, 0), (450, 0), (450, 341), (352, 341)) if GOC else U(box(352, 76, 450, 341), spur(450, 362, 76, 30, 200)), claw(352, 341, -1, -1, 112), claw(450, 341, 1, -1, 49)))
 
 # ---- nét chéo
@@ -118,6 +132,7 @@ _('Q', U(G['O'], D(tail, slot(VO, 36, 490 - VO, 664, 154))))
 top_o = soft([(196, CAP + OS, 180), (4, 560, 270), (139, 350, 318), (288, 142, 270), (206, 37, 180)], g2=8)
 bot_o = soft([(190, -OS, 0), (385, 164, 90), (262, 375, 138), (97, 580, 90), (196, CAP + OS - H - 1, 0)], g2=8)
 # S đi một vòng: đỉnh, mép ngoài xuống sống, đáy lòng dưới, chân trái, đáy, mép ngoài phải lên sống, đỉnh lòng trên, chân phải
-s_ = K(196, CAP + OS).s(top_o).om(0, 52, 250, 0).l(60, 0).c(108, 0, 142, -OS, 190, -OS).s(bot_o)
+s_ = K(196, CAP + OS).s(top_o).om(0, 52, 250, 0 if GOC else VAI)
+s_ = (s_.l(60, 0).c(108, 0, 142, -OS, 190, -OS) if GOC else s_.c(*back(190, -OS, 0, VAI))).s(bot_o)
 xt, yt = s_.e
-_('S', P(*s_.q, *turn(K(356, CAP).mo(306, 474, xt, yt).q), (300, CAP), (258, CAP, 236, CAP + OS, 196, CAP + OS)))
+_('S', P(*s_.q, *turn(K(356, CAP if GOC else CAP - VAI).mo(306, 474, xt, yt).q), *(((300, CAP), (258, CAP, 236, CAP + OS, 196, CAP + OS)) if GOC else (back(196, CAP + OS, 356, CAP - VAI),))))

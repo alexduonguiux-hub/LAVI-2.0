@@ -11,7 +11,7 @@ for k, g in src.items():
     (touched if d.sum() > 25 else same).append(k)
     for kind, p in TAGS.get(k, []):
         if kind in ('thanh', 'tay'):
-            m = np.array(sheet.poly(SZ, [c.tolist() for c in geom.flat(p, 24)], X0, Y0, S)); o = np.zeros_like(m)
+            m = np.array(sheet.poly(SZ, [c.tolist() for c in geom.flat(p, 24)], X0, Y0, S)); c_ = m.copy(); m[1:-1, 1:-1] = c_[1:-1, 1:-1] & c_[:-2, 1:-1] & c_[2:, 1:-1] & c_[1:-1, :-2] & c_[1:-1, 2:]; o = np.zeros_like(m)          # bỏ viền một điểm ảnh: chỗ đó chỉ là làm tròn
             for kk, q in TAGS[k]:
                 if kk in ('chan', 'canh', 'co', 'moc'): o |= np.array(sheet.poly(SZ, [c.tolist() for c in geom.flat(q, 24)], X0, Y0, S))
             e = int((d & m & ~o).sum())
