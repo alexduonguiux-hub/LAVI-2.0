@@ -59,10 +59,10 @@ G = Tagged()
 G['ohorn'] = U(L['o'], horn(360, 490, 676, 104, root=50)); G['uhorn'] = U(lower.u_body, flag(lower.u2, X + OS, to=(lower.u2 + v + 24, 634)), horn(lower.u2 + v, 508, 676, 98, corner=X + OS))          # vết cắn trên của chân đầu thân chạy thẳng vào mép trong của sừng
 G['Ohorn'] = U(C['O'], horn(416, 642, 814, 114, 80, 52)); u_ = U(caps.u, claw(80, CAP, -1, -1, 80), claw(178, CAP, 1, -1, 86), claw(440, CAP, -1, -1, 74)); G['Uhorn'] = U(u_, horn(506, 650, 814, 110, 80, corner=CAP))
 if not GOC:
-    # sừng nối thấp ở sườn phải: thân ư giữ nguyên hình u, có đủ mũi; Ư giữ góc phẳng của đầu thân. Giữa thân và sừng là một khe trắng rõ
+    # sừng nối thấp ở sườn phải: thân ư giữ nguyên hình u, có đủ mũi; Ư giữ đủ chân trên bên phải của U, sừng nối dưới chân rồi vòng ra ngoài mũi. Giữa thân và sừng là một khe trắng rõ
     LOG.clear(); G.clear(); [TAGS.pop(k, 0) for k in ('ohorn', 'uhorn', 'Ohorn', 'Uhorn')]; xs = lower.u2 + v
     G['ohorn'] = U(L['o'], o_sung()); G['uhorn'] = U(L['u'], sung(xs - 14, 422, xs + 88, MS, 42, 64))
-    G['Ohorn'] = U(C['O'], sung(424, 560, 519, MSC, 45, 69)); G['Uhorn'] = U(caps.u, claw(80, CAP, -1, -1, 80), claw(178, CAP, 1, -1, 86), claw(440, CAP, -1, -1, 74), sung(492, 552, 602, MSC, 45, 69))
+    G['Ohorn'] = U(C['O'], sung(424, 560, 519, MSC, 45, 69)); G['Uhorn'] = U(C['U'], sung(492, 538, 682, MSC, 45, 69, a0=6))
 xq = lower.xq
 GOC or tag('co', P((xq + v, 662), (xq + v, ASC + SPIKE), (xq + v - 18, ASC - 24, xq + 28, 671, xq - 50, 668), (xq - 50, 662)))
 G['dcroat'] = U(stem(xq, 60, 660, v), P((xq + v, 650), (xq + v, ASC + SPIKE), (xq + v - 18, ASC - 24, xq + 28, 671, xq - 50, 668), (xq - 50, 650)), lower.dbw, P((xq, 70), (xq, 50), (xq + 20, 0), (xq + v, 0), (xq + v, 70)), claw(xq + v, 0, 1, 1, sl, sh), bar(xq - 112, xq + v + 62, 618))
