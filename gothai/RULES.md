@@ -38,5 +38,6 @@ Hai mũi chân nhìn nhau trong một lòng chữ luôn chừa khe 24 (chữ hoa
 - **Chỗ nối vào thân** là cung duỗi hơn cung tròn một chút (0,84), không gập, không cuộn.
 - **Bụng a** gặp thân ở cao độ 346 (khoảng 7/10 chiều cao x), đổ xéo xuống 22° rồi cong dần vào sườn; không nằm ngang như mẫu.
 - **Mỏ đứng** (C E F G L S T Z c s z): mép ngoài gần đứng, choãi ra 9 ở E F L T Z; mép trong là một cung rỗng, mũi dày 11.
+- **g khép kín** (mẫu để hở): nét nối đậm nhất ở trên, sườn phải vừa, đáy mảnh 28, sườn trái dày lại rồi thuôn mảnh tới chỗ nhập vào nét nối; lòng dưới nghiêng theo nét nối.
 - **Đuôi y**: đáy nằm lệch trái (khoảng 1/4 bề ngang), mép phải chạy thẳng từ nét mảnh rồi cong dần một hơi tới đáy, đầu cắt xiên.
 - **Nét S s** giữ độ dày giữa sống bằng sườn vòng, dốc hơn mẫu theo bề hẹp.
