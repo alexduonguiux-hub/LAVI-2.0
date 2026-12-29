@@ -17,8 +17,8 @@ HT = {'acute': 138, 'grave': 138, 'circumflex': 122, 'breve': 112, 'tilde': 100,
 GAPL, GAPC, GAPM = 60, 54, 30
 CS = .92
 
-AX = {'a': 168, 'e': 176, 'o': 185, 'u': 230, 'i': lower.A0 + v / 2, 'y': 220, 'A': 276, 'E': 268, 'O': 238, 'U': 290, 'I': caps.A0 + V / 2, 'Y': 266}
-BX = {'a': 160, 'e': 190, 'o': 185, 'u': 220, 'i': lower.A0 + v / 2, 'y': 340, 'A': 276, 'E': 268, 'O': 238, 'U': 298, 'I': caps.A0 + V / 2, 'Y': 266}
+AX = {'a': 172, 'e': 180, 'o': 189, 'u': 236, 'i': lower.A0 + v / 2, 'y': 212, 'A': 260, 'E': 268, 'O': 246, 'U': 279, 'I': caps.A0 + V / 2, 'Y': 266}
+BX = {'a': 164, 'e': 194, 'o': 189, 'u': 226, 'i': lower.A0 + v / 2, 'y': 328, 'A': 257, 'E': 268, 'O': 246, 'U': 287, 'I': caps.A0 + V / 2, 'Y': 266}
 BASE = {'i': 'dotlessi'}
 
 
@@ -45,7 +45,7 @@ def sung(x0, y0, x1, top, w0, w1, a0=36, a1=82, h0=.46, h1=.60):
 MS, MSC = 606, 772
 sung_t = lambda x: sung(x, 424, x + 72, MS, 22, 56)
 sung_h = lambda x: sung(x, 566, x + 80, MSC, 24, 62)
-o_sung = lambda: sung_t(294)
+o_sung = lambda: sung_t(300)
 
 
 def chan_u(x):
@@ -55,8 +55,8 @@ def chan_u(x):
 
 G = {}
 u2 = lower.x2
-G['ohorn'] = U(L['o'], o_sung()); G['uhorn'] = U(lower.u_body, chan_u(u2), sung_t(u2 + v - 26))
-G['Ohorn'] = U(C['O'], sung_h(384)); G['Uhorn'] = U(caps.UB, P((481, CAP), (524, CAP), (516, 650), (506, 585), (481, 585)), D(sung_h(506 - 24), box(0, 0, 506 - VT, 999)))          # mặt chân trên chạy ngang rồi bẻ lên thành sừng
+ur = caps.UR; G['ohorn'] = U(L['o'], o_sung()); G['uhorn'] = U(lower.u_body, chan_u(u2), sung_t(u2 + v - 26))
+G['Ohorn'] = U(C['O'], sung_h(398)); G['Uhorn'] = U(caps.UB, P((ur - 25, CAP), (ur + 18, CAP), (ur + 10, 650), (ur, 585), (ur - 25, 585)), D(sung_h(ur - 24), box(0, 0, ur - VT, 999)))          # mặt chân trên chạy ngang rồi bẻ lên thành sừng
 xq = lower.xq
 G['dcroat'] = U(L['d'], box(xq - 96, 614, xq + v + 56, 614 + H)); G['Dcroat'] = U(C['D'], box(22, 342, 280, 342 + H))
 CODE = {0x1A1: 'ohorn', 0x1B0: 'uhorn', 0x1A0: 'Ohorn', 0x1AF: 'Uhorn', 0x111: 'dcroat', 0x110: 'Dcroat'}

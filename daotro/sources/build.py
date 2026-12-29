@@ -21,9 +21,9 @@ PUNCT.update({'–': 'endash', '—': 'emdash', '‘': 'quoteleft', '’': 'quot
 
 # ---------------------------------------------------------------- lề
 SER, RND, FLT = 14, 29, 20          # mũi chân tới mép; sườn vòng; cạnh đứng, đầu cắt phẳng
-LEFT = {**{c: SER for c in 'BDEFHIKLMNPRUbhiklmnpru'}, **{c: RND for c in 'CGOQcdeoqg'}, **{c: 13 for c in 'AVWXYvwxy'}, 'J': 20, 'S': 32, 's': 30, 'a': 26, 'f': 16, 'j': SER, 't': 10, 'T': 20, 'Z': 20, 'z': 20}
-RIGHT = {**{c: SER for c in 'HIMNUJKhiklmnud'}, **{c: RND for c in 'BDOPQSbops'}, **{c: 22 for c in 'CEFGLTZcez'}, **{c: 13 for c in 'AVWXYvwxy'}, 'R': 12, 'q': SER, 'r': 14, 'f': -6, 'g': 16, 'j': 40, 'a': 12, 't': 6}
-SIDE = {'figure': 24, '4': 14, '5': 18, '7': 14, '1': 20, 'punct': 24, 'horn': (None, 10)}
+LEFT = {**{c: SER for c in 'BDEFHIKLMNPRUbhiklmnpru'}, **{c: RND for c in 'CGOQcdeoqg'}, **{c: 8 for c in 'AVWXYvwxy'}, 'J': 12, 'S': 32, 's': 30, 'a': 26, 'f': 13, 'j': SER, 't': 10, 'T': 23, 'Z': 20, 'z': 20}
+RIGHT = {**{c: SER for c in 'HIMNUJKhiklmnud'}, **{c: RND for c in 'BDOPQSbops'}, **{c: 22 for c in 'CEFGLTZcez'}, **{c: 8 for c in 'AVWXYvwxy'}, 'R': 12, 'q': SER, 'r': 18, 'f': 4, 'g': 10, 'j': 44, 'a': 12, 't': 6}
+SIDE = {'figure': 24, '0': 30, '8': 29, '4': 10, '5': 14, '7': 14, '1': 24, 'punct': 24, 'horn': (None, 10)}
 
 GL, ADV, LSB, UNI, BASEOF = {}, {}, {}, {}, {}
 

@@ -3,15 +3,16 @@ import math
 from geom import P, U, D, I, T, mv, soft, S, box
 
 # ---------------------------------------------------------------- khung (1000 / em)
-CAP, X, TOP, DESC, OS = 700, 514, 767, -186, 14      # hoa, thường, mặt cờ của b d h k l, chân p q, vòng vượt
+CAP, X, TOP, DESC, OS = 700, 514, 767, -200, 14      # hoa, thường, mặt cờ của b d h k l, chân p q, vòng vượt
 RISE = 16                                            # mũi cờ cao hơn mặt cờ
 # ---------------------------------------------------------------- bảng nét
 V, v = 96, 86                 # thân đứng: hoa, thường
-VO, vo = 104, 90              # sườn vòng
+VO, vo = 101, 88              # sườn vòng
 H = 21                        # thanh ngang, tay
 MT, mt = 24, 20               # đỉnh vòng: hoa, thường
 VT = 26                       # thân mảnh của M N U
-DV, DT, dv, dt = 97, 25, 87, 23      # nét chéo: đậm, mảnh (đo vuông góc)
+DV, DT, dv, dt = 95, 25, 84, 23      # nét chéo K M N W X Z k w x z: đậm, mảnh (đo vuông góc)
+DV2, DT2, dv2, dt2 = 98, 27, 87, 25 # A V Y v y: chỉ có hai nét chéo quanh một khoảng trắng lớn, nên đậm hơn một chút mới bằng mắt
 MUI = 12                      # đầu nét tự do: mọi đầu nét là một nhát cắt vuông góc dày chừng này
 # ---------------------------------------------------------------- chân
 SL, SO = 92, 110              # chân hoa: bên thường, bên hở
@@ -42,8 +43,8 @@ class K:
         a, b = s.e; j = k if j is None else j; return s.c(a, b + (y - b) * k, x - (x - a) * j, y, x, y)
     def s(s, cs): s.q += S(cs); return s
     def mo(s, yc, xt, yt, w=MUI + 1, k=.60):
-        """Mỏ: đang ở góc ngoài (xo, y0), đi thẳng xuống nhát cắt yc rồi theo mép trong cong về đỉnh lòng (xt, yt)."""
-        xo, _ = s.e; d = yt - yc; g = 1 if xo > xt else -1; xi = xo - g * w; s.l(xo, yc, xi, yc); return s.c(xi - g * .14 * d * .5, yc + d * .52, xt + (xi - xt) * k, yt, xt, yt)
+        """Mỏ: đang ở góc ngoài (xo, y0), đi thẳng tới nhát cắt yc rồi theo mép trong cong về đỉnh lòng (xt, yt). yc dưới yt là mỏ rủ xuống (a c f r 2 3 6), yc trên yt là mỏ quay lên (j y J 3 5 9)."""
+        xo, _ = s.e; d = yt - yc; g = 1 if xo > xt else -1; xi = xo - g * w; s.l(xo, yc, xi, yc); return s.c(xi - g * .14 * abs(d) * .5, yc + d * .52, xt + (xi - xt) * k, yt, xt, yt)
     def om(s, xo, yc, w=MUI + 1, k=.60):
         """Mỏ đi ngược: từ đỉnh lòng ra tới nhát cắt, dừng ở mép ngoài."""
         xt, yt = s.e; d = yt - yc; g = 1 if xo > xt else -1; xi = xo - g * w; return s.c(xt + (xi - xt) * k, yt, xi - g * .14 * d * .5, yc + d * .52, xi, yc).l(xo, yc)
@@ -71,6 +72,12 @@ def turn(q):
 
 
 def back(x0, y0, x1, y1): a = vai(x0, y0, x1, y1); return (a[2], a[3], a[0], a[1], x0, y0)
+
+
+def duoi(x0, x1, y0, y1, xb, xl, cao, t, gap=0, mu=0):
+    """Đuôi j y J: hai mép thân (x0, x1) xuống tới y0, lượn một hơi vào đáy y1, cuối đuôi là mỏ quay lên cao `cao`. t = đáy dày, mu = nét nghiêng (độ, 0 = thân đứng)."""
+    a = 270 - mu; o = soft([(x1, y0, a), (xb, y1, 180)], k0=0); it = xb - 4; i = soft([(it, y1 + t, 0), (x0, y0 + gap, a - 180)], k1=0)
+    return K(x1, y0).s(o).c(*vai(xb, y1, xl, y1 + VAI)).mo(y1 + cao, it, y1 + t).s(i)
 
 
 # ---------------------------------------------------------------- chân, cờ, mỏ
@@ -120,7 +127,7 @@ def vee(x, y0, y1, m1, m2, wa, wb, f=NHON):
 
 
 def cross(y0, y1, ym, thick, thin, tk, tn):
-    """X x: mỗi nét là hai nửa song song, so le ở chỗ cắt để mắt nối lại thành một nét thẳng."""
+    """X x: nét đậm là một đường thẳng suốt; nét mảnh là hai nửa so le ở chỗ cắt để mắt nối lại thành một nét."""
     q = []
     for (lo, up), w in ((thick, tk), (thin, tn)):
         for (x, m), a, b in ((lo, y0, ym + 20), (up, y1, ym - 20)): q.append(P((x, a), (x + w, a), (x + w + m * (b - a), b), (x + m * (b - a), b)))
