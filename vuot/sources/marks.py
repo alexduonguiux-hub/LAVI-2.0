@@ -32,31 +32,27 @@ def horn(x, y, top, reach=88, w=74, root=58, corner=None):
 
 
 
-def fin(r, top, x0, y0, x1, y1, up=.10):
-    """Sừng nhọn: một nêm cong. Mép ngoài lồi, từ gốc (x0, y0) ra mép phải r rồi thẳng đứng lên mũi; mép trong là một vết cắn từ mũi xuống (x1, y1). Mũi cùng kiểu mũi đầu thân: mép phải đứng, mép trái lõm.
-    up = 0 khi mép trong phải tan vào một đường ngang (đầu thân của Ư)."""
-    ym = y0 + (top - y0) * .62; dx, ex, d = r - x0, r - x1, top - y1
-    return tag('co', P((x0 - 14, y0 - 10), (x0, y0), (x0 + dx * .62, y0 + (ym - y0) * .05, r, ym - (ym - y0) * .52, r, ym), (r, top), (r - .10 * ex, top - .36 * d, r - .52 * ex, y1 + up * d, x1, y1), (x1 - 14, y1 - 12)))
+def sung(r, top, w, x0, y0, x1, y1, st=40):
+    """Sừng: gốc mảnh, từ (x0, y0) dưới tới (x1, y1) trên, uốn ra phải, nở tới w rồi đứng thẳng lên, đầu cắt phẳng như mọi dấu."""
+    h, d, ix = top - st - y0, top - st - y1, r - w
+    return P((x0 - 16, y0 - 4), (x0, y0), (x0 + (r - x0) * .60, y0 + h * .03, r, y0 + h * .34, r, top - st), (r, top), (ix, top), (ix, top - st), (ix, y1 + d * .42, x1 + (ix - x1) * .62, y1 + d * .05, x1, y1), (x1 - 16, y1 - 4))
 
 
-def round_horn(cx, cy, rx, ry, reach, top, lo=.70, hi=.50):
-    """Sừng trên vòng o O: gốc nằm trên mép vòng, từ hi tới lo bán trục ngang, dày một nét mảnh."""
-    at = lambda q: (cx + rx * q, cy + ry * math.sqrt(1 - q * q)); a, b = at(lo), at(hi); return fin(cx + rx + reach, top, *a, b[0], b[1] + 2)
+def round_sung(cx, cy, rx, ry, reach, top, w, lo, hi):
+    """Sừng của o O: gốc nằm trên mép vòng, từ hi tới lo bán trục ngang."""
+    at = lambda q: (cx + rx * q, cy + ry * math.sqrt(1 - q * q)); return sung(cx + rx + reach, top, w, *at(lo), *at(hi))
 
 
-MS, MSC = 704, 838             # mũi sừng thường, hoa: cao hơn sừng cắt phẳng 28 và 24 để mắt thấy bằng
+MS, MSC, WS, WSC = 620, 766, 66, 72             # đầu sừng thường, hoa; bề rộng nhát cắt
+o_sung = lambda: round_sung(205, X / 2, 205, X / 2 + OS, 60, MS, WS, .885, .745)
 G = Tagged()
 G['ohorn'] = U(L['o'], horn(360, 490, 676, 104, root=50)); G['uhorn'] = U(lower.u_body, flag(lower.u2, X + OS, to=(lower.u2 + v + 24, 634)), horn(lower.u2 + v, 508, 676, 98, corner=X + OS))          # vết cắn trên của chân đầu thân chạy thẳng vào mép trong của sừng
 G['Ohorn'] = U(C['O'], horn(416, 642, 814, 114, 80, 52)); u_ = U(caps.u, claw(80, CAP, -1, -1, 80), claw(178, CAP, 1, -1, 86), claw(440, CAP, -1, -1, 74)); G['Uhorn'] = U(u_, horn(506, 650, 814, 110, 80, corner=CAP))
 if not GOC:
-    LOG.clear(); G.clear(); [TAGS.pop(k, 0) for k in ('ohorn', 'uhorn', 'Ohorn', 'Uhorn')]
-    G['ohorn'] = U(L['o'], round_horn(205, X / 2, 205, X / 2 + OS, 52, MS)); u2, xs = lower.u2, lower.u2 + v
-    # ư: vết cắn trên của đầu thân đi một hơi từ mũi trái tới mũi sừng
-    r_, tx, ty = xs + 66, u2 - sl - 2, X + OS - 66; W_, h_ = r_ - tx, MS - ty
-    top_ = P((r_, MS), (r_ - .10 * W_, MS - .50 * h_, tx + .60 * W_, ty + .17 * h_, tx, ty), (tx + .52 * sl, ty - 8, u2, ty - 22, u2, ty - 82), (xs, ty - 82), (xs, 498), (xs + 38, 503, r_, 540, r_, 626)); tag('co', top_)
-    G['uhorn'] = U(lower.u_body, top_)
-    G['Ohorn'] = U(C['O'], round_horn(245, CAP / 2, 245, CAP / 2 + OS, 46, MSC, lo=.67, hi=.50))
-    G['Uhorn'] = U(caps.u, claw(80, CAP, -1, -1, 80), claw(178, CAP, 1, -1, 86), claw(440, CAP, -1, -1, 74), fin(506 + 74, MSC, 506, 650, 446, CAP, up=0), box(440, 600, 506, CAP))
+    # sừng nối thấp ở sườn phải: thân ư giữ nguyên hình u, có đủ mũi; Ư giữ góc phẳng của đầu thân. Giữa thân và sừng là một khe trắng rõ
+    LOG.clear(); G.clear(); [TAGS.pop(k, 0) for k in ('ohorn', 'uhorn', 'Ohorn', 'Uhorn')]; xs = lower.u2 + v
+    G['ohorn'] = U(L['o'], o_sung()); G['uhorn'] = U(L['u'], sung(xs + 114, MS, WS, xs, 400, xs, 454))
+    G['Ohorn'] = U(C['O'], round_sung(245, CAP / 2, 245, CAP / 2 + OS, 56, MSC, WSC, .85, .72)); G['Uhorn'] = U(caps.u, claw(80, CAP, -1, -1, 80), claw(178, CAP, 1, -1, 86), claw(440, CAP, -1, -1, 74), sung(506 + 122, MSC, WSC, 506, 530, 506, 586))
 xq = lower.xq
 GOC or tag('co', P((xq + v, 662), (xq + v, ASC + SPIKE), (xq + v - 18, ASC - 24, xq + 28, 671, xq - 50, 668), (xq - 50, 662)))
 G['dcroat'] = U(stem(xq, 60, 660, v), P((xq + v, 650), (xq + v, ASC + SPIKE), (xq + v - 18, ASC - 24, xq + 28, 671, xq - 50, 668), (xq - 50, 650)), lower.dbw, P((xq, 70), (xq, 50), (xq + 20, 0), (xq + v, 0), (xq + v, 70)), claw(xq + v, 0, 1, 1, sl, sh), bar(xq - 112, xq + v + 62, 618))

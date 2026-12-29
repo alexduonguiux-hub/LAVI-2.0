@@ -73,7 +73,7 @@ Câu hỏi để phân: *bỏ bộ phận này đi, chữ còn đọc ra không?
 
 **Tai g.** Ở mẫu, tai là thanh ngang nằm thấp hơn đỉnh vòng 16, nên mép trên có một góc gãy ngay chỗ gặp bụng. Các họ khác tránh góc này theo ba lối: mép trên đi thẳng từ đỉnh vòng (Nyght Serif, GFS Didot), uốn sóng xuống (Gupter), hất lên thành mũi (Ortica Linear, DM Serif Display, Kaisei Tokumin). Font này theo lối đầu: tai dày 50, đi thẳng từ đỉnh vòng, rồi kết bằng cái mỏ của r f, sâu 132.
 
-**Dấu** vẫn cắt phẳng. Chúng nhỏ, vuốt nhọn thì mất mực ở cỡ đọc. **Sừng** thì nhọn, xem mục 6.
+**Dấu và sừng** vẫn cắt phẳng. Chúng nhỏ, vuốt nhọn thì mất mực ở cỡ đọc.
 
 **Đỉnh nhọn phải cao hơn.** Mũi có ít mực nên mắt đọc nó thấp hơn chỗ nó kết thúc. Để đúng đường đầu chữ thì trông hụt. Cách chỉnh: làm nhoè chữ như ở cỡ đọc, tìm độ cao mà đỉnh còn đậm một nửa, rồi nâng mũi và làm đầy vai tới khi bằng bản mẫu.
 
@@ -86,7 +86,6 @@ Câu hỏi để phân: *bỏ bộ phận này đi, chữ còn đọc ra không?
 | t | 669 | 713 | 44 |
 | Gót b G | 0 | −30 | 30 |
 | Đầu q | 540 | 578 | 38 |
-| Sừng ơ ư / Ơ Ư | 676 / 814 | 704 / 838 | 28 / 24 |
 
 Trong các họ đã xem, số 1 đỉnh nhọn cũng cao hơn số 0: Gloock, Fraunces, Imbue, Caudex.
 
@@ -108,7 +107,7 @@ Chuẩn trắng là hai chữ o cạnh nhau. Hai chữ không dấu không gần
 
 - Dấu là **nét**, không phải chân: thon dần nhưng đầu cắt phẳng.
 - Trên mũ: sắc và hỏi bên phải, huyền bên trái, ngã đứng giữa phía trên. Trên trăng: mọi thanh đứng giữa.
-- **Sừng là một nêm cong nhọn**, cùng kiểu mũi đầu thân: mép phải đứng, mép trong là một vết cắn. Gốc dày 57–64, gần một nét mảnh. Mũi ở 704 thường, 838 hoa. ơ Ơ mọc từ mép vòng, khoảng .5 đến .7 bán trục ngang. ư: vết cắn trên của đầu thân đi một hơi từ mũi trái tới mũi sừng, không có hai mũi chen nhau. Ư: mặt trên của chân chạy ngang rồi cong lên mũi.
+- **Sừng**: gốc mảnh, uốn ra phải, nở tới 66 (hoa 72) rồi đứng thẳng, đầu cắt phẳng. Đầu sừng ở 620 thường, 766 hoa, thấp hơn đầu b d h và dưới mái dấu thanh. **Nối thấp ở sườn phải, không nối ở đỉnh**: ư nối ở 400–454, Ư ở 530–586, ơ Ơ ở vai vòng (.72 đến .88 bán trục ngang). Nhờ vậy ư giữ nguyên hình u với đủ mũi đầu thân, Ư giữ góc phẳng, và giữa thân với sừng luôn có một khe trắng 48–50. Nối sát đỉnh thì sừng dính vào mũi, thành cục.
 - đ bỏ mũi trái để nhường chỗ cho thanh ngang hai đầu vuông; phía trên thanh là một đỉnh nhọn như đầu t.
 - Gõ dấu rời hay dựng sẵn đều ra cùng một chữ.
 
