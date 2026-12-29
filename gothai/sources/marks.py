@@ -17,8 +17,8 @@ GAPL, GAPC, GAPM = 52, 50, 30
 CS = .92
 
 IX = lower.A0 + v / 2; IC = caps.A0 + V / 2; YC = caps.ys + V / 2; AC = 270
-AX = {'a': 158, 'e': 168, 'o': 181, 'u': 252, 'i': IX, 'y': 242, 'n': 262, 'c': 172, 'A': AC, 'E': 268, 'O': 253, 'U': 278, 'I': IC, 'Y': YC, 'N': 268, 'C': 250}
-BX = {'a': 150, 'e': 176, 'o': 181, 'u': 250, 'i': IX, 'y': 336, 'A': AC, 'E': 274, 'O': 253, 'U': 278, 'I': IC, 'Y': YC}
+AX = {'a': 158, 'e': 168, 'o': 181, 'u': 252, 'i': IX - 10, 'y': 242, 'n': 262, 'c': 172, 'A': AC, 'E': 268, 'O': 253, 'U': 278, 'I': IC, 'Y': YC, 'N': 268, 'C': 250}
+BX = {'a': 150, 'e': 176, 'o': 181, 'u': 250, 'i': IX - 5, 'y': 336, 'A': AC, 'E': 274, 'O': 253, 'U': 278, 'I': IC, 'Y': YC}
 BASE = {'i': 'dotlessi'}
 
 # Sừng: mặt serif chạy ngang, bẻ cong lên rồi nở tới nhát cắt xiên như râu g. Gốc nằm đúng mặt trên của serif. Một nét cho cả bốn chữ, chữ hoa to hơn một chút
@@ -49,7 +49,7 @@ TONE = ['', 'acute', 'grave', 'hook', 'tilde', 'dot']; RVS = {b: a for a, b in C
 def compose(b, hat, tone):
     """b = chữ gốc, hat = '' circumflex breve horn, tone."""
     up = b.isupper(); src = {**C, **L}; s = CS if up else 1.
-    base = G[{'o': 'ohorn', 'u': 'uhorn', 'O': 'Ohorn', 'U': 'Uhorn'}[b]] if hat == 'horn' else src[BASE.get(b, b)]
+    base = G[{'o': 'ohorn', 'u': 'uhorn', 'O': 'Ohorn', 'U': 'Uhorn'}[b]] if hat == 'horn' else src[b if tone == 'dot' else BASE.get(b, b)]          # ị giữ chấm trên
     y = (CAP + GAPC + 6) if up else X + GAPL + 10; ax = AX[b]; q = [base]; put = lambda m, x, yy, k=1.: T(M[m], k, 0, 0, s, x, yy)
     if hat in ('circumflex', 'breve'): q.append(put(hat, ax, y))
     if tone == 'dot': q.append(mv(M['dot'], BX[b], -120))
@@ -61,7 +61,7 @@ def compose(b, hat, tone):
             elif tone == 'grave': q.append(put(tone, ax - 130, y + 88 * s))
             else: q.append(put(tone, ax + 132, y + (88 if tone == 'acute' else 72) * s))
         elif hat == 'horn': q.append(put(tone, ax + {'acute': -12, 'grave': -14, 'hook': -22, 'tilde': -20}[tone], y))
-        else: q.append(put(tone, ax + {'acute': 10, 'grave': -12}.get(tone, 0), y + (6 if b == 'i' else 0), k))
+        else: q.append(put(tone, ax + {'acute': 10, 'grave': -2 if b == 'i' else -12}.get(tone, 0), y + (6 if b == 'i' else 0), k))
     return U(*q)
 
 

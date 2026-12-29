@@ -19,3 +19,4 @@ for k, g in src.items():
 print(n, 'chữ; thanh và tay bị đổi:', bad); print('không đổi gì so với bản y mẫu:', ' '.join(same))
 f = TTFont(sheet.FT); cm = f.getBestCmap(); need = [ud.normalize('NFC', b + c) for b in 'aăâeêioôơuưyAĂÂEÊIOÔƠUƯY' for c in ['', '\u0300', '\u0301', '\u0309', '\u0303', '\u0323']] + list('đĐ₫')
 print('chữ Việt thiếu:', [c for c in need if ord(c) not in cm] or 'không')
+print('chữ i j ị thiếu chấm trên:', [c for c, k in (('i', 2), ('j', 2), ('ị', 3)) if len([*build.GL[f.getBestCmap()[ord(c)]].contours]) != k] or 'không')

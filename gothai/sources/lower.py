@@ -14,7 +14,7 @@ def vom(a, l, r, y=0):
 
 st = lambda x, top=X, doc=0, y=0: U(than(x, y, top - 60), dau(x, v, top, sl, doc))
 nn = U(vom(b, x2, r2), chan(x2, 0, v, TR, sl)); G['n'] = U(st(A0), chan(A0, 0, v, sl, TR), nn); G['h'] = U(st(A0, TOP, 30), chan(A0, 0, v, sl, TR), nn)
-G['dotlessi'] = U(st(A0), chan(A0, 0, v, sl, sl - 6)); G['i'] = U(G['dotlessi'], disc(A0 + v / 2 + 2, 654, 122)); G['l'] = U(st(A0, TOP, 30), chan(A0, 0, v, sl, sl - 6))
+G['dotlessi'] = U(st(A0), chan(A0, 0, v, sl, sl - 6)); G['i'] = U(G['dotlessi'], disc(A0 + v / 2 - 14, 654, 122)); G['l'] = U(st(A0, TOP, 30), chan(A0, 0, v, sl, sl - 6))
 def longo(x0, y0, x1, y1, j=.63): x, y = (x0 + x1) / 2, (y0 + y1) / 2; return K(x, y0).hv(x1, y, j, KN).vh(x, y1, KN, j).hv(x0, y, j, KN).vh(x, y0, KN, j).p()
 
 
@@ -92,7 +92,7 @@ G['y'] = U(I(P((yl, X), (yl + hw_, X), (yl + hw_ + ym_ * 600, X - 600), (yl + ym
 zw, zh = 306, geom.hw(vo + 2, 212, X); G['z'] = U(I(P((0, 0), (zh, 0), (zw, X), (zw - zh, X)), box(0, 0, zw, X)), mo(24, zw - zh / 2, X, X - 198, -1, h, 96, up=1), mo(zw - 16, zh / 2, 0, 198, 1, h, 96, up=-1))
 # ---- j k m q v w x
 from caps import moc, tay_chan, cheo, xx
-jt = moc(A0, v, 24, A0 - 96, -216, 11, 200, 34, .58); G['dotlessj'] = U(than(A0, 60, X - 60), dau(A0), jt); G['j'] = U(G['dotlessj'], disc(A0 + v / 2 + 2, 654, 122))
+jt = moc(A0, v, 24, A0 - 96, -216, 11, 200, 34, .58); G['dotlessj'] = U(than(A0, 60, X - 60), dau(A0), jt); G['j'] = U(G['dotlessj'], disc(A0 + v / 2 - 14, 654, 122))
 _k, kx, kh = tay_chan(b + 10, 262, X, .64, .50, 29, v + 1, 0, 0, 62); G['k'] = U(st(A0, TOP, 30), chan(A0, 0, v, sl, sl - 14), _k, chanx(kx, kx + kh, X, -.64, 84, 62, -1))
 KM = 134; TM = (KM - KH) / 2; m2 = b + KM; m3 = m2 + v + KM
 G['m'] = U(st(A0), chan(A0, 0, v, sl, TM), vom(b, m2, m2 + v), chan(m2, 0, v, TM, TM), vom(m2 + v - 7, m3, m3 + v), chan(m3, 0, v, TM, sl))

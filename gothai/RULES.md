@@ -52,7 +52,7 @@ Sừng mọc từ chân, không cắm vào thân. Mặt phẳng của chân ch�
 
 ## 5. Dấu
 
-Sắc, huyền là nêm, đầu mảnh hướng xuống; trên mũ thì mỗi dấu một bên. Chấm nặng Ø104, chấm i 122, chấm câu 116, đều tròn. Khe từ dấu tới chữ 55–76, giữa hai dấu từ 28. Trần cao nhất 994 (Ẳ). Thanh đ dày 26, tâm ở 1,18 chiều cao x.
+Sắc, huyền là nêm, đầu mảnh hướng xuống; trên mũ thì mỗi dấu một bên. **ị giữ cả chấm trên**; chấm trên chỉ nhường chỗ ở í ì ỉ ĩ. Chấm i j đứng lệch trái 14 so với tâm thân vì chân đầu chỉ vươn về bên trái, mép phải của chấm gần thẳng mép thân; dấu trên i lùi theo 10, chấm dưới lùi 5. Chấm nặng Ø104, chấm i 122, chấm câu 116, đều tròn. Khe từ dấu tới chữ 55–76, giữa hai dấu từ 28. Trần cao nhất 994 (Ẳ). Thanh đ dày 26, tâm ở 1,18 chiều cao x.
 
 ## 6. Số và dấu câu
 

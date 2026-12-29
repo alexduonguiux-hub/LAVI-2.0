@@ -68,7 +68,7 @@ TONE = ['', 'acute', 'grave', 'hook', 'tilde', 'dot']; RT = {b: a for a, b in CM
 def compose(b, hat, tone):
     """b = chữ gốc, hat = '' circumflex breve horn, tone."""
     up = b.isupper(); src = {**C, **L}; s = CS if up else 1.
-    base = G[{'o': 'ohorn', 'u': 'uhorn', 'O': 'Ohorn', 'U': 'Uhorn'}[b]] if hat == 'horn' else src[BASE.get(b, b)]
+    base = G[{'o': 'ohorn', 'u': 'uhorn', 'O': 'Ohorn', 'U': 'Uhorn'}[b]] if hat == 'horn' else src[b if tone == 'dot' else BASE.get(b, b)]          # ị giữ chấm trên
     y = (CAP + GAPC + 6) if up else X + GAPL + 10; ax = AX[b]; q = [base]; put = lambda m, x, yy, k=1.: T(M[m], k, 0, 0, s, x, yy)
     if hat in ('circumflex', 'breve'): q.append(put(hat, ax, y))
     if tone == 'dot': q.append(mv(M['dot'], BX[b], -GAPL - 50))
