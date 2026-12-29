@@ -50,7 +50,7 @@ def nua(x, L, s, m=0., t=TIP, hb=HB):
     a = K(*f(-14, 0)).l(*f(L - r, 0)).c(*f(L - r * .4, 0), *f(L, r * .4), *f(L, r)).l(*f(L, t - r)).c(*f(L, t - r * .4), *f(L - r * .4, t), *f(L - r, t))
     if not m: a.c(x + s * L * .21, t + 3, x, t + (hb - t) * .42, x, hb).l(x - s * 14, hb)
     else:
-        y1 = t + 3; xi = g(y1); k = (hb - y1) * .58; a.c(xi + s * abs(x + s * L - xi) * .22, y1, g(hb - k), hb - k, g(hb), hb).l(g(hb) - s * 10, hb)
+        y1 = t + 3; xi = g(y1); k = (hb - y1) * (.58 if s * m > 0 else .66); a.c(xi + s * abs(x + s * L - xi) * .22, y1, g(hb - k), hb - k, g(hb), hb).l(g(hb) - s * 10, hb)
     return a.p()
 
 
@@ -61,7 +61,7 @@ def chan(x, y, w, l, r, up=1, hb=HB, t=TIP):
 
 def chanx(xl, xr, y, m, l, r, up=1, hb=HB):
     """Chân của nét chéo: xl, xr = hai cạnh ở mặt chân, m = dx / dy đi vào trong chữ."""
-    tu = lambda s: hb + (30 if s * m < 0 else 0)              # phía góc tù cần cung dài hơn mới êm
+    tu = lambda s: hb + (58 if s * m < 0 else 0)              # phía góc tù cần cung dài hơn mới êm
     return T(U(nua(xl, l, -1, m, hb=tu(-1)) if l else None, nua(xr, r, 1, m, hb=tu(1)) if r else None), 1, 0, 0, up, 0, y)
 
 
@@ -86,3 +86,10 @@ def dinh(w, b, dy, q=1.):
     """Chỗ đặt đỉnh (đáy) của một vòng hở: một bên là phần tư ellipse nửa cao b, bên kia là cung ngắn cao dy tới chỗ nối; w = tổng bề ngang. Trả về bề ngang của bên ellipse,
     sao cho hai bên cong bằng nhau ở đỉnh: lệch chỗ này là vòng bị méo, một góc nhọn một góc bẹt. q < 1 kéo đỉnh về bên ellipse."""
     a = np.linspace(.2, .95, 751) * w; return float(a[np.argmin(abs(a * a / b - ((w - a) ** 2 + dy * dy) / 2 / dy))]) * q
+
+
+def mo(xg, xt_, y, ym, s, t, cong, up=1, loe=9, dm=11):
+    """Mỏ đứng ở đầu một thanh ngang dày t: xg = góc ngoài, xt_ = đầu kia của thanh, y = mép ngoài của thanh, ym = mũi mỏ, s = 1 mỏ ở bên phải, -1 trái,
+    cong = chỗ bắt đầu cong tính từ góc, loe = mũi choãi ra ngoài, dm = mũi dày. up = 1: thanh ở trên, mỏ chúc xuống; -1: thanh ở dưới, mỏ vươn lên."""
+    a = K(xt_, y).l(xg, y, xg + s * loe, ym, xg + s * (loe - dm), ym); xc = xg - s * cong; yi = y - up * t
+    d0 = (97 if s > 0 else 83) * up % 360; return a.t(d0, xc, yi, 180 if s > 0 else 0, .66, .68).l(xt_, yi).p()
