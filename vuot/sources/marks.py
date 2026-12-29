@@ -53,16 +53,23 @@ def sung(x0, y0, x1, top, w0, w1, a0=10, a1=80, h0=.62, h1=.58):
     a, b = e; return P(tuple(a[0]), (*a[1], *a[2], *a[3]), tuple(b[3]), (*b[2], *b[1], *b[0]))
 
 
+def sung_chan(xs, ix, w, top, lean=10, by=560, jx=44, jy=644, dy=.90):
+    """Sừng Ư: chân trên bên phải của U chạy ngang tới ix rồi bẻ vuông góc lên thành một đoạn sừng ngắn, đầu cắt phẳng rộng w. Mặt dưới một đường liền: vết cắn của chân, tới (xs + jx, jy) thì đổi chiều, thành mép ngoài của sừng.
+    Sừng nằm gọn trong bề ngang của chân, nên Ư rộng gần bằng U."""
+    r = ix + lean + w; x = xs + jx; q = (r - x) * .5; h = (top - jy) * .62
+    return P((xs - 26, by - 10), (xs, by), (xs, by + (jy - by) * .6, x - jx * .4, jy - jx * .4 * dy, x, jy), (x + q, jy + q * dy, r - h * .17, top - h, r, top), (ix + lean, top), (ix, CAP), (xs - 26, CAP))
+
+
 MS, MSC = 622, 768             # đầu sừng thường, hoa
 o_sung = lambda: sung(350, 432, 444, MS, 42, 64)
 G = Tagged()
 G['ohorn'] = U(L['o'], horn(360, 490, 676, 104, root=50)); G['uhorn'] = U(lower.u_body, flag(lower.u2, X + OS, to=(lower.u2 + v + 24, 634)), horn(lower.u2 + v, 508, 676, 98, corner=X + OS))          # vết cắn trên của chân đầu thân chạy thẳng vào mép trong của sừng
 G['Ohorn'] = U(C['O'], horn(416, 642, 814, 114, 80, 52)); u_ = U(caps.u, claw(80, CAP, -1, -1, 80), claw(178, CAP, 1, -1, 86), claw(440, CAP, -1, -1, 74)); G['Uhorn'] = U(u_, horn(506, 650, 814, 110, 80, corner=CAP))
 if not GOC:
-    # sừng nối thấp ở sườn phải: thân ư giữ nguyên hình u, có đủ mũi; Ư giữ đủ chân trên bên phải của U, sừng nối dưới chân rồi vòng ra ngoài mũi. Giữa thân và sừng là một khe trắng rõ
+    # sừng nối thấp ở sườn phải: thân ư giữ nguyên hình u, có đủ mũi; Ư giữ chân trên bên phải của U, đầu chân bẻ vuông góc lên thành sừng. Giữa thân và sừng là một khe trắng rõ
     LOG.clear(); G.clear(); [TAGS.pop(k, 0) for k in ('ohorn', 'uhorn', 'Ohorn', 'Uhorn')]; xs = lower.u2 + v
     G['ohorn'] = U(L['o'], o_sung()); G['uhorn'] = U(L['u'], sung(xs - 14, 422, xs + 88, MS, 42, 64))
-    G['Ohorn'] = U(C['O'], sung(424, 560, 519, MSC, 45, 69)); G['Uhorn'] = U(C['U'], sung(492, 538, 682, MSC, 45, 69, a0=6))
+    G['Ohorn'] = U(C['O'], sung(424, 560, 519, MSC, 45, 69)); G['Uhorn'] = U(caps.u, claw(80, CAP, -1, -1, 80), claw(178, CAP, 1, -1, 86), claw(440, CAP, -1, -1, 74), sung_chan(506, 534, 60, MSC))
 xq = lower.xq
 GOC or tag('co', P((xq + v, 662), (xq + v, ASC + SPIKE), (xq + v - 18, ASC - 24, xq + 28, 671, xq - 50, 668), (xq - 50, 662)))
 G['dcroat'] = U(stem(xq, 60, 660, v), P((xq + v, 650), (xq + v, ASC + SPIKE), (xq + v - 18, ASC - 24, xq + 28, 671, xq - 50, 668), (xq - 50, 650)), lower.dbw, P((xq, 70), (xq, 50), (xq + 20, 0), (xq + v, 0), (xq + v, 70)), claw(xq + v, 0, 1, 1, sl, sh), bar(xq - 112, xq + v + 62, 618))
