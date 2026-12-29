@@ -41,3 +41,29 @@ Hai mũi chân nhìn nhau trong một lòng chữ luôn chừa khe 24 (chữ hoa
 - **g khép kín** (mẫu để hở): nét nối đậm nhất ở trên, sườn phải vừa, đáy mảnh 28, sườn trái dày lại rồi thuôn mảnh tới chỗ nhập vào nét nối; lòng dưới nghiêng theo nét nối. **Râu g** cong như cánh r: gốc mảnh 25–30, vồng lên ngang đỉnh bụng, nở tới nhát cắt xiên cao 56, cùng góc cắt với r.
 - **Đuôi y**: đáy nằm lệch trái (khoảng 1/4 bề ngang), mép phải chạy thẳng từ nét mảnh rồi cong dần một hơi tới đáy, đầu cắt xiên.
 - **Nét S s** giữ độ dày giữa sống bằng sườn vòng, dốc hơn mẫu theo bề hẹp.
+- **k** có đủ hai nửa chân ở đầu tay trên như K và x; mẫu chỉ có một bên.
+- **&**: tay phải và bụng dưới là **một nét liền** đi xuyên qua nét chéo, không phải hai mảnh ghép hai bên.
+- **Q**: đuôi là một nét bút thắt vòng trong lòng chữ rồi hất ra ngoài, mảnh ở đầu, đậm nhất chỗ xuống dốc, thon ở cuối.
+- **J j** thả xuống dưới dòng chân, cong một hơi rồi thon.
+
+## 4. Sừng ư ơ Ư Ơ
+
+Sừng mọc từ chân, không cắm vào thân. Mặt phẳng của chân chạy tiếp sang phải bằng nét mảnh (24–27), bẻ cong lên rồi nở tới nhát cắt xiên, cùng họ với cánh r và râu g. Ư ư nối thẳng từ chân trên bên phải của U u; Ơ ơ trượt êm ra từ vai vòng O o. Bốn chữ cùng một nét. Sừng chỉ thò ra ngoài mép chữ 0–15, nên không làm chữ rộng thêm. Đỉnh sừng 610 (thường), 817 (hoa).
+
+## 5. Dấu
+
+Sắc, huyền là nêm, đầu mảnh hướng xuống; trên mũ thì mỗi dấu một bên. Chấm nặng Ø104, chấm i 122, chấm câu 116, đều tròn. Khe từ dấu tới chữ 55–76, giữa hai dấu từ 28. Trần cao nhất 994 (Ẳ). Thanh đ dày 26, tâm ở 1,18 chiều cao x.
+
+## 6. Số và dấu câu
+
+Số đứng ngang chữ hoa, bề ngang riêng. Thân 90, sườn vòng 99, thanh ngang đậm của 2 3 5 7 là 80. Đầu nét dùng lại ba kiểu của chữ. Lòng 6 8 9 0 là ellipse.
+
+## 7. Khoảng cách
+
+Lề của chân 12, lề của vòng 29, dấu cách 200. Mọi cặp chữ, đo giữa hai điểm gần nhất, không hẹp hơn 24, bằng khe trong lòng chữ; chữ có dấu chồm sang chữ hoa trước thì nới riêng cặp đó, không quá 26, và khi đó cho phép tới 17.
+
+## 8. Bộ hiện có
+
+295 glyph, 2.818 cặp kern: hoa, thường, số, đủ tiếng Việt (gõ dấu rời cũng ghép đúng), dấu câu, tiền tệ, phép tính, mũi tên, một phần Latin châu Âu. Một độ đậm, chưa có nghiêng.
+
+Dựng lại: `build.py` xuất font, `kiem.py` kiểm, `sheet.py` làm ảnh, `trang.py` làm trang gõ thử `preview/index.html`.

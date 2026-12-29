@@ -49,3 +49,71 @@ G['F'] = U(the(SL - 8), mo(b + 236, b - 9, CAP, CAP - MO, 1, H, 142), giua(b + 1
 G['L'] = U(hai(A0, r=0), chan(A0, CAP, V, 0, SL - 14, -1), mo(b + 226, b - 9, 0, MO + 14, 1, H, 152, up=-1))
 tw = 220; G['T'] = U(dung(tw - V / 2), chan(tw - V / 2, 0, V, SL - 8, SL - 8), mo(2 * tw, tw, CAP, CAP - MO, 1, H, 142), mo(0, tw, CAP, CAP - MO, -1, H, 142))
 zw = 404; zh = geom.hw(V + 4, zw - 112, CAP); G['Z'] = U(P((0, 0), (zh, 0), (zw, CAP), (zw - zh, CAP)), mo(26, zw - zh / 2, CAP, CAP - MO - 8, -1, H, 146), mo(zw - 14, zh / 2, 0, MO + 8, 1, H, 146, up=-1))
+
+
+# ---- D P U J
+D1 = b + 312; G['D'] = U(dung(A0), chan(A0, 0, V, SL, 0), chan(A0, CAP, V, SL, 0, -1), D(K(b - 20, 0).l(b - 20, CAP, b + 34, CAP).hv(D1, 350).vh(b + 34, 0).p(), bungh(b, D1 - VO, H, CAP - H, b + 26, .60).p()))
+P1 = b + 268; yp = 286; G['P'] = U(dung(A0), chan(A0, 0, V, SL, SL - 6), chan(A0, CAP, V, SL, 0, -1), D(K(b - 20, yp).l(b - 20, CAP, b + 72, CAP).hv(P1, (yp + CAP) / 2).vh(b + 72, yp).p(), bungh(b, P1 - W_, yp + H, CAP - H, b + 52, .60).p()))
+U2 = b + 222; ur = U2 + VT; UR = ur; TU = (222 - KH) / 2 - 2
+UB = U(chan(A0, CAP, V, SL, TU, -1), K(A0, CAP).l(A0, 236).vh((A0 + ur) / 2 - 6, Y0).hv(ur, 252).l(ur, CAP, U2, CAP, U2, 246).vh((b + U2) / 2 + 2, 36, KN, .62).hv(b, 236, .62, KN).l(b, CAP).p(), chan(U2, CAP, VT, TU, 0, -1))
+G['U'] = U(UB, chan(U2, CAP, VT, 0, SL, -1))
+
+
+def moc(x, w, y0, xt, yb, dt=12, a=188, b_=20, q=.60):
+    """Đuôi J j: thân đổ xuống, thuôn dần một hơi sang trái tới mũi mảnh. y0 = chỗ bắt đầu cong, xt = mũi, yb = đáy."""
+    r = x + w; return K(r, y0 + 40).l(r, y0).t(270, xt + 6, yb, a, .56, .60).l(xt, yb + dt).t(b_, x, y0 + 26, 90, q, .62).l(x, y0 + 40).p()
+
+
+G['J'] = U(than(A0, 150, CAP, V), chan(A0, CAP, V, SL, SL, -1), moc(A0, V, 118, A0 - 136, -146))
+
+
+def chan_r(xl, w, m, l=66, y=112):
+    """Chân nét chéo đậm R K k &: mép trái đi thẳng tới dòng, mép phải cong dần ra một mũi chân. xl = mép trái ở dòng, w = bề ngang của nét, m = dx / dy."""
+    t = xl + w + l; return K(xl + w * .4 + m * (y + 8), y + 8).l(xl, 0, t - RT, 0).c(t - RT * .4, 0, t, RT * .4, t, RT).l(t, TIP - RT).c(t, TIP - RT * .4, t - RT * .4, TIP, t - RT, TIP).to(180, (xl + w + m * y, y, 180 - math.degrees(math.atan2(1, -m)))).p()
+
+
+def tay_chan(xa, ya, top, ma, ml, wa, wl, l, r, tail=66):
+    """K k: tay mảnh và chân đậm gặp nhau ở một mũi (xa, ya) sát thân."""
+    ha, hl = wa * math.hypot(1, ma), wl * math.hypot(1, ml); t = (hl - ha) / (ma + ml); x = xa + ma * (top - ya); z = xa + ml * ya
+    tay = P((xa, ya), (x, top), (x + ha, top), (xa + ha + ma * t, ya + t)); ch = P((xa, ya), (xa + ha + ma * t, ya + t), (z + hl, 0), (z, 0)); return U(tay, ch, chan_r(z, hl, -ml, tail)), x, ha
+
+
+_k, kx, kh = tay_chan(b + 14, 350, CAP, .62, .50, 30, V + 2, 0, 0); G['K'] = U(hai(A0, r=SL - 12), _k, chanx(kx, kx + kh, CAP, -.62, 100, 62, -1))
+# M N: thân mảnh bên trái, nét chéo đậm; đáy cắt bằng
+a0 = A0; a1 = A0 + VT; x4 = a1 + 336; xa = a1 + 166; ys = 604; m1, m2 = (xa - a1) / ys, (x4 - xa - 20) / ys; h1, h2 = (V + 2) * math.hypot(1, m1), 31 * math.hypot(1, m2)
+G['M'] = U(than(a0, 0, CAP, VT), chan(a0, 0, VT, SL, SL - 4), chan(a0, CAP, VT, SL, 0, -1), I(U(P((xa, 0), (xa - m1 * CAP, CAP), (xa - m1 * CAP + h1, CAP), (xa + h1, 0)), box(a0, 640, a0 + VT, CAP)), P((a0, CAP), (900, CAP), (xa + 20 + m2 * CAP, CAP), (xa + 20, 0), (xa, 0), (a0, 600))),
+           I(P((xa + 20, 0), (xa + 20 - h2, 0), (xa + 20 - h2 + m2 * CAP, CAP), (xa + 20 + m2 * CAP, CAP)), P((xa, 0), (xa, CAP), (900, CAP), (900, 0))), than(x4, 0, CAP, V), chan(x4, 0, V, SL - 4, SL), chan(x4, CAP, V, 0, SL, -1))
+nx = a1 + 266; nm = (nx - 2 - a1) / 592; nh = (V + 2) * math.hypot(1, nm)
+G['N'] = U(than(a0, 0, CAP, VT), chan(a0, 0, VT, SL, SL - 4), chan(a0, CAP, VT, SL, 0, -1), I(P((nx - 2, 0), (nx - 2 - nm * CAP, CAP), (nx - 2 - nm * CAP + nh, CAP), (nx - 2 + nh, 0)), box(a0, 0, nx + VT, CAP)), than(nx, 0, CAP, VT), chan(nx, CAP, VT, SL - 4, SL, -1))
+
+
+def cheo(x, top, m1, m2, w1, w2, day):
+    """Một cặp nét chéo chụm xuống: x = mép trái nét đậm ở đỉnh. Trả về hình, mép phải nét đậm ở đỉnh, mép trái và phải nét mảnh ở đỉnh, đáy trái."""
+    q1, q2 = w1 * math.hypot(1, m1), w2 * math.hypot(1, m2); z = x + m1 * top; e = z + day
+    d = I(P((x, top), (x + q1, top), (z + q1, 0), (z, 0)), P((-900, top), (e + m2 * top, top), (e, 0), (-900, 0))); t = P((e - q2, 0), (e, 0), (e + m2 * top, top), (e - q2 + m2 * top, top))
+    return d, I(t, P((x, top), (2000, top), (2000, 0), (z, 0))), x + q1, e - q2 + m2 * top, e + m2 * top, z
+
+
+d_, t_, q1, q2, q3, z_ = cheo(84, CAP, .276, .260, V + 2, H + 4, 34); G['V'] = U(d_, t_, chanx(84, q1, CAP, .276, 84, 76, -1), chanx(q2, q3, CAP, -.260, 82, 72, -1))
+# W: nét mảnh giữa chạm vào nét đậm thứ hai
+mw, nw, KW = .250, .238, 276; d1_, t1_, q1, q2, q3, z_ = cheo(84, CAP, mw, nw, V + 1, H + 4, 32); d2_, t2_, p1, p2, p3, _ = cheo(84 + KW, CAP, mw, nw, V + 1, H + 4, 32); y_ = (q3 - 84 - KW) / (mw + nw); ye = CAP - y_
+G['W'] = U(d1_, I(t1_, P((-99, 0), (84 + KW + mw * CAP, 0), (84 + KW, CAP), (-99, CAP))), d2_, t2_, chanx(84, q1, CAP, mw, 84, 66, -1), chanx(84 + KW, p1, CAP, mw, 82, 70, -1), chanx(p2, p3, CAP, -nw, 80, 72, -1))
+
+
+def xx(top, x, m, w, x0, w2, l, dy=8, lech=4):
+    """X x: nét đậm liền; nét mảnh hai nửa lệch nhau chút ít cho mắt đọc thành một đường. Mọi tên theo mép trái."""
+    q = w * math.hypot(1, m); z = x + m * top; cx_, cy_ = x + m * top / 2 + q / 2, top / 2 + dy; a = x0; mm = 0
+    for _ in range(20): u = w2 * math.hypot(1, mm); mm = (cx_ - a - u / 2) / cy_
+    tx_ = a + mm * top; giua_ = lambda y: x + m * (top - y) + q / 2
+    d = P((x, top), (x + q, top), (z + q, 0), (z, 0)); lo = I(P((a - lech, 0), (a + u - lech, 0), (tx_ + u - lech, top), (tx_ - lech, top)), P((-900, 0), (giua_(0), 0), (giua_(top), top), (-900, top))); hi = I(P((a + lech, 0), (a + u + lech, 0), (tx_ + u + lech, top), (tx_ + lech, top)), P((2000, 0), (giua_(0), 0), (giua_(top), top), (2000, top)))
+    return U(d, lo, hi, chanx(x, x + q, top, m, l[0], l[1], -1), chanx(z, z + q, 0, -m, l[1], l[0] - 16), chanx(a - lech, a + u - lech, 0, mm, l[2], l[3]), chanx(tx_ + lech, tx_ + u + lech, top, -mm, l[3], l[2], -1))
+
+
+G['X'] = xx(CAP, 84, .39, V + 2, 88, H + 4, (84, 76, 72, 88))
+# Y
+ym, yj = .345, 288; ys = 84 + ym * (CAP - yj); y1_ = (V + 2) * math.hypot(1, ym); y2_ = (H + 5) * math.hypot(1, .35); ye = ys + V + .35 * (CAP - yj)
+G['Y'] = U(than(ys, 0, yj, V), chan(ys, 0, V, SL - 6, SL - 6), I(P((84, CAP), (84 + y1_, CAP), (ys + y1_, yj), (ys, yj)), P((0, CAP), (ye, CAP), (ys + V, yj), (0, yj))), I(P((ye - y2_, CAP), (ye, CAP), (ys + V, yj), (ys + V - y2_, yj)), P((ys, 0), (ys, yj), (84, CAP), (900, CAP), (900, 0))),
+           chanx(84, 84 + y1_, CAP, ym, 84, 74, -1), chanx(ye - y2_, ye, CAP, -.35, 86, 70, -1))
+# Q: O thêm một đuôi khởi mảnh trong lòng, uốn qua đáy rồi nở ra bên phải
+q_ = lambda: net([(156, 60, 88), (228, 184, 0), (372, 18, 299), (506, -146, 0), (588, -78, 60)], (22, 24, 48, 50, 9))
+G['Q'] = U(G['O'], q_())

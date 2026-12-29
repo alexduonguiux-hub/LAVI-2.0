@@ -5,11 +5,12 @@ from PIL import Image, ImageDraw, ImageChops
 import geom
 G = {}
 with geom.remembered('gothai'):
-    for m in ('caps', 'lower', 'marks'):
+    for m in ('caps', 'lower', 'marks', 'figs'):
         try: G.update(importlib.import_module(m).G)
         except ModuleNotFoundError as e:
             if e.name != m: raise
-get = lambda k: G[k]
+TEN = dict(zip('0123456789&!?.,:;()/$%#*+', 'zero one two three four five six seven eight nine ampersand exclam question period comma colon semicolon parenleft parenright slash dollar percent numbersign asterisk plus'.split()))
+get = lambda k: G[TEN.get(k, k)] if TEN.get(k, k) in G else G[importlib.import_module('marks').CODE.get(ord(k)) or {'€': 'Euro', '£': 'sterling', '¥': 'yen', '₫': 'dong', '@': 'at'}[k]]
 A = 6
 
 

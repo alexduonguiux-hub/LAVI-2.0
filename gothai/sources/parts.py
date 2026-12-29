@@ -93,3 +93,23 @@ def mo(xg, xt_, y, ym, s, t, cong, up=1, loe=9, dm=11):
     cong = chỗ bắt đầu cong tính từ góc, loe = mũi choãi ra ngoài, dm = mũi dày. up = 1: thanh ở trên, mỏ chúc xuống; -1: thanh ở dưới, mỏ vươn lên."""
     a = K(xt_, y).l(xg, y, xg + s * loe, ym, xg + s * (loe - dm), ym); xc = xg - s * cong; yi = y - up * t
     d0 = (97 if s > 0 else 83) * up % 360; return a.t(d0, xc, yi, 180 if s > 0 else 0, .66, .68).l(xt_, yi).p()
+
+
+def net(nodes, w, cat=(0, 0)):
+    """Một nét bút: nodes = (x, y, hướng) của đường giữa, w = bề dày ở từng nút, đổi êm giữa các nút. cat = góc xoay của nhát cắt ở hai đầu so với vuông góc."""
+    from scipy.interpolate import PchipInterpolator
+    cs = soft(list(nodes)); t = np.linspace(0, 1, 121); q = []; at = [0]
+    for i, c in enumerate(cs): z = geom._bez(np.asarray(c), t); q.append(z if not i else z[1:]); at.append(at[-1] + 120)
+    q = np.vstack(q); s = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; wd = PchipInterpolator(s[at], w)(s) / 2
+    d = np.gradient(q, s, axis=0, edge_order=2); d /= np.hypot(*d.T)[:, None]; n = np.c_[-d[:, 1], d[:, 0]]; ra = []
+    for sg in (1, -1):
+        e = q + sg * n * wd[:, None]
+        for j, k in ((0, cat[0]), (-1, cat[1])): e[j] = e[j] + d[j] * sg * wd[j] * math.tan(math.radians(k))
+        g = np.gradient(e, s, axis=0, edge_order=2); g /= np.hypot(*g.T)[:, None]; o = []
+        def di(a, b, sau=0):
+            c, er = geom.nearest(e[a:b + 1], g[a], g[b])
+            if er > .5 and sau < 2 and b - a > 30: m = (a + b) // 2; di(a, m, sau + 1); di(m, b, sau + 1)
+            else: o.append(c)
+        for a, b in zip(at[:-1], at[1:]): di(a, b)
+        ra.append(o)
+    tr, ph = ra; return P(tuple(tr[0][0]), *S(tr), tuple(ph[-1][3]), *S(geom.rev(ph)))

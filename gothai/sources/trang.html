@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Gót Hài gõ thử</title>
+<meta name="claude:search" content="Type tester for Gót Hài, a condensed display serif with long serifs and full Vietnamese. Type into a full-screen field, change size, letter spacing and line height, switch to capitals, outline or dark ground, see the text at small sizes, and inspect every glyph with its metric lines and anchor points. Also called: trang gõ thử font, font preview, glyph viewer, specimen page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500&display=swap">
+<style>
+@font-face{font-family:"Got Hai";src:url(data:font/woff2;base64,%%FONT%%) format("woff2")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{--bg:#edebe6;--ink:#121212;--line:rgba(18,18,18,.3);--pad:max(20px,2.7vw);color-scheme:light;margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.3 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.04em;overflow-x:clip}
+body.dem{--bg:#121212;--ink:#edebe6;--line:rgba(237,235,230,.34);color-scheme:dark}
+a,button{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none}
+button{background:none;border:1px solid var(--ink);height:44px;padding:0 14px;cursor:pointer;border-radius:0;white-space:nowrap}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h2{font:inherit;margin:0}
+.chu{font-family:"Got Hai",serif;font-weight:400;letter-spacing:0}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:10px var(--pad);background:var(--bg)}
+header .ten{font-size:30px;line-height:44px}
+.ban{margin:4px auto 0 16px;opacity:.6}
+footer{padding:24px var(--pad);border-top:1px solid var(--line)}
+nav{display:flex;gap:clamp(14px,2vw,28px)}
+nav a{line-height:44px}
+section{padding:0 var(--pad)}
+
+.thu{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding-top:76px;padding-bottom:28px}
+.o{align-self:center;width:100%;min-height:1em;text-align:center;overflow-wrap:anywhere;outline:none;cursor:text;padding:.12em 0 .16em;font-size:var(--co);letter-spacing:var(--gian);line-height:var(--dong)}
+.o:empty{text-wrap:balance}
+.o:empty::before{content:attr(data-moi)}
+.o:empty::after{content:attr(data-con);color:transparent}
+.o:empty:focus::before{opacity:.18}
+.hoa{text-transform:uppercase}
+.vien{-webkit-text-fill-color:transparent;-webkit-text-stroke:1px var(--ink)}
+form{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding-top:20px}
+label{display:flex;align-items:center;gap:12px}
+output{min-width:2.6em;font-variant-numeric:tabular-nums}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+input[type=range]{appearance:none;-webkit-appearance:none;width:clamp(96px,10vw,150px);height:44px;margin:0;background:linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--ink)}
+
+.mau{padding-block:12vh;text-align:center;font-size:clamp(46px,10.4vw,168px);line-height:1.02;overflow-wrap:anywhere}
+.mau p{margin:0}
+.mau p+p{margin-top:.28em}
+
+.co{padding-bottom:7vh}
+.co div{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:baseline;border-top:1px solid var(--line);padding:14px 0 18px}
+.co p{margin:0;outline:none;line-height:1.24}
+.co .to{white-space:nowrap;overflow:clip;overflow-clip-margin:30px}
+
+.thu,.bang{scroll-margin-top:-84px}
+.bang{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding-bottom:30vh}
+.soi{position:sticky;top:0;align-self:start;height:100svh;padding:76px 0 28px;display:flex;flex-direction:column}
+.soi .nut{margin:0}
+#khung{flex:1;min-height:0;margin:14px 0;cursor:pointer}
+#khung svg{display:block;width:100%;height:100%;overflow:visible}
+#khung line{stroke:var(--line)}
+#khung text{fill:var(--ink);font-size:13px;letter-spacing:.04em}
+.net{fill:var(--ink)}
+.neo .net{fill:color-mix(in srgb,var(--ink) 9%,transparent);stroke:var(--ink);stroke-width:1.2px;vector-effect:non-scaling-stroke}
+.tay{stroke:var(--ink)!important;opacity:.5}
+.diem{fill:var(--bg);stroke:var(--ink)}
+.dau{fill:var(--ink)}
+.tin{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.tin p{margin:0}
+.tin small{font-size:16px;opacity:.62;display:block}
+.luoi{padding-top:76px}
+.luoi h3{font:inherit;margin:0 0 14px;line-height:44px}
+.luoi h3 span{opacity:.55;margin-left:6px}
+.luoi .o_{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));padding:1px 0 0 1px;margin-bottom:44px}
+.o_ button{height:auto;aspect-ratio:1;margin:-1px 0 0 -1px;padding:0;font:400 31px/1 "Got Hai",serif;letter-spacing:0}
+.o_ button:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.o_ button[aria-current=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:820px){header .ban{display:none}.bang{grid-template-columns:minmax(0,1fr);gap:0}.soi{height:62svh;z-index:2;background:var(--bg);padding-bottom:14px;border-bottom:1px solid var(--ink)}.luoi{padding-top:20px}.nut{margin-left:0}label{width:100%}input[type=range]{flex:1}form{gap:2px 0}.nut{padding-top:12px}.co div{grid-template-columns:34px minmax(0,1fr)}label output{text-align:right}}
+</style>
+</head>
+<body>
+<header><a class="ten chu" href="#thu">Gót Hài</a><span class="ban">%%BAN%%</span><nav aria-label="Phần"><a href="#thu">Gõ thử</a><a href="#co">Cỡ nhỏ</a><a href="#bang">Bảng chữ</a></nav></header>
+
+<section class="thu" id="thu">
+  <div class="o chu" id="o" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Ô gõ thử" spellcheck="false"></div>
+  <form id="chinh">
+    <label for="cz">Cỡ <input type="range" id="cz" min="24" max="320"><output id="cz_"></output></label>
+    <label for="gz">Giãn chữ <input type="range" id="gz" min="-40" max="120" value="0"><output id="gz_"></output></label>
+    <label for="dz">Giãn dòng <input type="range" id="dz" min="85" max="160" value="110"><output id="dz_"></output></label>
+    <div class="nut">
+      <button type="button" id="cau">Câu khác</button>
+      <button type="button" id="hoa" aria-pressed="false">Viết hoa</button>
+      <button type="button" id="vien" aria-pressed="false">Nét viền</button>
+      <button type="button" id="dem" aria-pressed="false">Nền tối</button>
+    </div>
+  </form>
+</section>
+
+<section class="mau chu" aria-label="Bộ chữ">
+  <p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+  <p>aăâbcdđeêghiklmnoôơpqrstuưvxy</p>
+  <p>1234567890&amp;!?</p>
+</section>
+
+<section class="co" id="co"></section>
+
+<section class="bang" id="bang">
+  <div class="soi">
+    <div class="nut"><button type="button" id="neo" aria-pressed="false">Điểm neo</button><button type="button" id="truoc" aria-label="Chữ trước">←</button><button type="button" id="sau" aria-label="Chữ sau">→</button></div>
+    <div id="khung"></div>
+    <div class="tin"><p id="tin" aria-live="polite"></p><button type="button" id="chep">Chép chữ</button></div>
+  </div>
+  <div class="luoi" id="luoi"></div>
+</section>
+
+<footer>Gót Hài %%BAN%%, %%SO%% glyph. Tên và bản đang thử.</footer>
+
+<script>
+{
+// Mỗi glyph: [chữ, bề rộng ô, đường viền]. Đơn vị: chữ hoa cao 700.
+const GL = %%GLYPHS%%;
+const NHOM = %%GROUPS%%;
+const $ = i => document.getElementById(i), o = $('o');
+const nho = {doc(){try{return JSON.parse(localStorage.getItem('gothai')||'{}')}catch{return {}}}, ghi(v){try{localStorage.setItem('gothai',JSON.stringify(v))}catch{}}};
+const MOI = 'Bấm vào đây, gõ câu của bạn';
+const CAU = ['Quán nhỏ ven sông, mưa vừa tạnh','Đôi guốc mộc gõ nhịp phố cổ','Kỹ nghệ khắc gỗ làng Đông Hồ','Gót hài nhung, vạt áo lụa','Thưởng trà lúc nửa đêm','Hamburgefonstiv 1986'];
+let c = -1, st = {chu:'', co:Math.round(Math.min(150, innerWidth*.155)), gian:0, dong:110, hoa:false, vien:false, dem:false};
+
+function hien(){
+  if(o.textContent !== st.chu && document.activeElement !== o) o.textContent = st.chu;
+  $('cz').value = st.co; $('gz').value = st.gian; $('dz').value = st.dong;
+  $('cz_').textContent = st.co; $('gz_').textContent = st.gian; $('dz_').textContent = (st.dong/100).toFixed(2);
+  o.style.setProperty('--co', st.co+'px'); o.style.setProperty('--gian', st.gian/1000+'em'); o.style.setProperty('--dong', st.dong/100);
+  o.classList.toggle('hoa', st.hoa); o.classList.toggle('vien', st.vien); document.body.classList.toggle('dem', st.dem);
+  for(const k of ['hoa','vien','dem']) $(k).setAttribute('aria-pressed', st[k]);
+  nho.ghi(st);
+}
+o.addEventListener('input', () => { if(o.innerText.trim() === '') o.textContent = ''; st.chu = o.innerText.replace(/\n$/, ''); nho.ghi(st); });
+for(const [i,k] of [['cz','co'],['gz','gian'],['dz','dong']]) $(i).addEventListener('input', e => { st[k] = +e.target.value; hien(); });
+for(const k of ['hoa','vien','dem']) $(k).addEventListener('click', () => { st[k] = !st[k]; hien(); });
+$('cau').addEventListener('click', () => { c = (c+1)%CAU.length; st.chu = CAU[c]; o.textContent = st.chu; hien(); });
+$('chinh').addEventListener('submit', e => e.preventDefault());
+
+// câu mời tự gõ ra một lần
+{ let n = matchMedia('(prefers-reduced-motion: reduce)').matches ? MOI.length : 0;
+  const go = () => { o.dataset.moi = MOI.slice(0,n); o.dataset.con = MOI.slice(n); if(n++ < MOI.length) setTimeout(go, 55); }; go(); }
+
+$('co').innerHTML = [[110,'Người thợ khắc gỗ'],[72,'Phố cũ sau cơn mưa rào'],[48,'Mỗi nét dao là một lần nín thở'],[32,'Ván gỗ thị phơi ba mùa nắng mới đem ra khắc, thớ gỗ mịn giữ được nét mảnh.'],[22,'Nghệ nhân trải giấy dó lên mặt ván đã quét màu, lấy xơ mướp xoa đều tay rồi nhấc lên trong một hơi. Tranh Tết năm 1986 in 2.450 tờ, bán hết trước rằm tháng Chạp.'],[16,'Quyển sổ tay mở ở trang 37: “Chân chữ dài thì dòng chữ đứng vững, lòng chữ hẹp thì phải giữ cho sáng.” Ông gạch dưới hai lần, rồi ghi thêm bên lề: thử lại với chữ hoa, chữ số và dấu hỏi.']]
+  .map(([z,t]) => `<div><span>${z}</span><p class="chu${z>40?' to':''}" contenteditable="plaintext-only" spellcheck="false" style="font-size:${z>40?`min(${z}px,${z>100?12.6:z>60?9.2:6.9}vw)`:z+'px'}">${t}</p></div>`).join('');
+
+// ---- bảng chữ
+let dang = 'g', neo = false;
+$('luoi').innerHTML = NHOM.map(([t,s]) => `<h3>${t}<span>${s.length}</span></h3><div class="o_">${s.map(n => `<button type="button" data-n="${n}">${GL[n][0].replace('&','&amp;').replace('<','&lt;')}</button>`).join('')}</div>`).join('');
+const THU = NHOM.flatMap(g => g[1]);
+function ve(){
+  const k = $('khung'), W = k.clientWidth, H = k.clientHeight; if(!W || !H) return;
+  const [ch, w, d] = GL[dang], z = Math.min(H/1330, (W-150)/Math.max(w,560)), x0 = (W-w*z)/2, y0 = H/2+375*z;
+  const X = x => (x0+x*z).toFixed(1), Y = y => (y0-y*z).toFixed(1);
+  let s = [[724,'Đầu chữ thường',-6],[700,'Chữ hoa',16],[486,'Chiều cao x',-6],[0,'Dòng chân',-6],[-232,'Đuôi',-6]].map(([y,t,dy]) => `<line x1="0" x2="${W}" y1="${Y(y)}" y2="${Y(y)}"/><text x="0" y="${+Y(y)+dy}">${t}</text><text x="${W}" y="${+Y(y)+dy}" text-anchor="end">${y}</text>`).join('');
+  s += `<path class="net" d="${d}" transform="translate(${x0} ${y0}) scale(${z} ${-z})"/>`;
+  if(neo){
+    let p = [0,0], a = '', b = '';
+    for(const m of d.matchAll(/([MLC])([^MLCZ]*)/g)){ const q = m[2].trim().split(/[ ,]+/).map(Number);
+      if(m[1] === 'C'){ a += `<line class="tay" x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}"/><line class="tay" x1="${X(q[4])}" y1="${Y(q[5])}" x2="${X(q[2])}" y2="${Y(q[3])}"/>`; for(const i of [0,2]) b += `<circle class="dau" cx="${X(q[i])}" cy="${Y(q[i+1])}" r="1.8"/>`; }
+      p = q.slice(-2); b += `<rect class="diem" x="${X(p[0])-3}" y="${Y(p[1])-3}" width="6" height="6"/>`; }
+    s += a+b;
+  }
+  k.innerHTML = `<svg class="${neo?'neo':''}" role="img" aria-label="Chữ ${ch.replace(/[<>&"]/g,'')}">${s}</svg>`;
+  const cp = 'U+'+ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0'), nums = [...d.matchAll(/([MLC])([^MLCZ]*)/g)].flatMap(m => m[2].trim().split(/[ ,]+/).map(Number)).filter((_,i) => i%2 === 0);
+  $('tin').innerHTML = `<small>${cp}</small>Rộng ${w} · lề ${Math.round(Math.min(...nums))} / ${Math.round(w-Math.max(...nums))}`;
+  for(const e of document.querySelectorAll('[aria-current=true]')) e.setAttribute('aria-current','false');
+  document.querySelector(`[data-n="${dang}"]`)?.setAttribute('aria-current','true');
+}
+const doi = i => { dang = THU[(THU.indexOf(dang)+i+THU.length)%THU.length]; ve(); };
+$('luoi').addEventListener('click', e => { const n = e.target.dataset.n; if(n){ dang = n; ve(); } });
+$('truoc').addEventListener('click', () => doi(-1)); $('sau').addEventListener('click', () => doi(1));
+const batNeo = () => { neo = !neo; $('neo').setAttribute('aria-pressed', neo); ve(); };
+$('neo').addEventListener('click', batNeo); $('khung').addEventListener('click', batNeo);
+$('chep').addEventListener('click', async () => { let t = 'Đã chép'; try{ await navigator.clipboard.writeText(GL[dang][0]); }catch{ t = 'Không chép được'; } $('chep').textContent = t; setTimeout(() => $('chep').textContent = 'Chép chữ', 1200); });
+addEventListener('keydown', e => { if(e.target.isContentEditable || e.target.type === 'range') return; const r = $('bang').getBoundingClientRect(); if(r.top > innerHeight/2 || r.bottom < 0) return; if(e.key === 'ArrowLeft') doi(-1); if(e.key === 'ArrowRight') doi(1); });
+const canh = new ResizeObserver(ve); canh.observe($('khung'));
+
+const hot = window.claude?.hot; hot?.snapshot(() => ({st, dang, neo}));
+const mo = d => { st = {...st, ...nho.doc(), ...(d?.st||{})}; if(GL[d?.dang]) dang = d.dang; if(d?.neo) batNeo(); hien(); ve(); };
+hot?.ready ? hot.ready(mo) : mo(hot?.data);
+}
+</script>
+</body>
+</html>

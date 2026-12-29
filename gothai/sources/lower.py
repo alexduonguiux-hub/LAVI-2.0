@@ -8,7 +8,7 @@ E0 = {(0, 2)}
 
 def vom(a, l, r, y=0):
     """Vòm n h m: mảnh ở chỗ bật khỏi thân, dày ngay từ đỉnh, đổ xuống thành thân."""
-    w = r - a; return (K(a - 12, 350).l(a, 360, a, 402).to(goc(w * .53, Y1 - 402, .80), (a + w * .53, Y1, 0), (r, 318, 270), k1=0).l(r, y, l, y, l, 296)
+    w = r - a; g = goc(w * .53, Y1 - 402, .80); return (K(a - 12, 350).l(a - 12, 402 - 12 * math.tan(math.radians(g)), a, 402).to(g, (a + w * .53, Y1, 0), (r, 318, 270), k1=0).l(r, y, l, y, l, 296)
                        .to(90, (a + w * .375, 442, 180), (a, 362, 180 + goc(w * .375, 80, .80)), k0=0).l(a - 12, 350).p())
 
 
@@ -90,3 +90,14 @@ G['y'] = U(I(P((yl, X), (yl + hw_, X), (yl + hw_ + ym_ * 600, X - 600), (yl + ym
            K(xt(0), 0).l(xt(0) + 29, 0).to(180 + math.degrees(math.atan2(1, yt)), (104, DESC + 38, 180), (22, -166, 151), k0=0).l(35, -80).to(329, (124, -112, 0), (xt(-26), -26, 68)).p())
 # z
 zw, zh = 306, geom.hw(vo + 2, 212, X); G['z'] = U(I(P((0, 0), (zh, 0), (zw, X), (zw - zh, X)), box(0, 0, zw, X)), mo(24, zw - zh / 2, X, X - 198, -1, h, 96, up=1), mo(zw - 16, zh / 2, 0, 198, 1, h, 96, up=-1))
+# ---- j k m q v w x
+from caps import moc, tay_chan, cheo, xx
+jt = moc(A0, v, 24, A0 - 96, -216, 11, 200, 34, .58); G['dotlessj'] = U(than(A0, 60, X - 60), dau(A0), jt); G['j'] = U(G['dotlessj'], disc(A0 + v / 2 + 2, 654, 122))
+_k, kx, kh = tay_chan(b + 10, 262, X, .64, .50, 29, v + 1, 0, 0, 62); G['k'] = U(st(A0, TOP, 30), chan(A0, 0, v, sl, sl - 14), _k, chanx(kx, kx + kh, X, -.64, 84, 62, -1))
+KM = 134; TM = (KM - KH) / 2; m2 = b + KM; m3 = m2 + v + KM
+G['m'] = U(st(A0), chan(A0, 0, v, sl, TM), vom(b, m2, m2 + v), chan(m2, 0, v, TM, TM), vom(m2 + v - 7, m3, m3 + v), chan(m3, 0, v, TM, sl))
+G['q'] = U(bung(xd), P((xd, 300), (xd, 448), (xd + 54, X + 2), (rd, X + 2), (rd, 300)), than(xd, DESC, 320), chan(xd, DESC, v, sl - 6, sl))
+d_, t_, q1, q2, q3, z_ = cheo(80, X, .292, .276, v + 1, 29, 30); G['v'] = U(d_, t_, chanx(80, q1, X, .292, 78, 66, -1), chanx(q2, q3, X, -.276, 72, 66, -1))
+mw, nw = .262, .240; d1_, t1_, q1, q2, q3, z_ = cheo(80, X, mw, nw, v, 29, 28); x8 = q2 - 22; d2_, t2_, p1, p2, p3, _ = cheo(x8, X, mw, nw, v, 29, 28); g_ = q2 - nw * X
+G['w'] = U(d1_, t1_, I(d2_, P((g_, 0), (q2, X), (2000, X), (2000, 0))), t2_, chanx(80, q1, X, mw, 78, 62, -1), chanx(p2, p3, X, -nw, 70, 66, -1))
+G['x'] = xx(X, 80, .40, v + 1, 84, 29, (78, 66, 68, 78), 6, 3)
