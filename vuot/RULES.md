@@ -107,8 +107,9 @@ Chuẩn trắng là hai chữ o cạnh nhau. Hai chữ không dấu không gần
 
 - Dấu là **nét**, không phải chân: thon dần nhưng đầu cắt phẳng.
 - Trên mũ: sắc và hỏi bên phải, huyền bên trái, ngã đứng giữa phía trên. Trên trăng: mọi thanh đứng giữa.
-- **Sừng là một nét bút**: đường xương rời chữ gần nằm ngang (10°), uốn lên và tới đỉnh hơi ngả ra ngoài (80°), cùng hướng với dấu sắc. Nét dày 42 ở gốc, nở đều tới 64 ở đỉnh (hoa 45 tới 69); mỗi mép một cung, không có đoạn thẳng, không chỗ nào phình. Đầu cắt phẳng như mọi dấu, ở 622 thường, 768 hoa. **Nối thấp ở sườn phải, không nối ở đỉnh**: ư nối quanh 425, ơ Ơ ở vai vòng. Nhờ vậy ư giữ nguyên hình u với đủ mũi đầu thân, và giữa thân với sừng luôn có khe trắng. Nối sát đỉnh thì sừng dính vào mũi, thành cục.
-- **Sừng Ư** ngắn và mọc thẳng từ chân: chân trên bên phải của U chạy ngang ra 28, bẻ vuông góc lên tới 768, đầu cắt phẳng rộng 60, hơi ngả ra ngoài. Mặt dưới là một đường liền từ thân lên mép ngoài của sừng. Sừng chỉ vượt mũi chân U 12, nên Ư rộng gần bằng U.
+- **Sừng ngắn, dựng đứng, không làm chữ rộng ra.** Đầu cắt phẳng như mọi dấu, rộng 60–67, hơi ngả ra ngoài cùng hướng dấu sắc. Đỉnh 622 thường, 768 hoa.
+- **ư Ư: chân trên bên phải bẻ lên thành sừng.** Ở Ư mặt chân chạy ngang ra khỏi thân 28 rồi bẻ vuông góc lên. Ở ư mặt trên của chân đầu thân đi từ mũi trái, thoải dần tới gần ngang (y 550) rồi bẻ lên. Mặt dưới của cả hai là một đường liền từ thân lên mép ngoài của sừng. Mép phải vượt mũi chân 12–14.
+- **ơ Ơ: không có chân**, nên sừng là một nét bút mọc từ vai vòng: rời vòng ở 30°, tới đỉnh ở 82°, gốc 46–49 nở đều tới 62–67. Vượt mép vòng khoảng 30.
 - đ bỏ mũi trái để nhường chỗ cho thanh ngang hai đầu vuông; phía trên thanh là một đỉnh nhọn như đầu t.
 - Gõ dấu rời hay dựng sẵn đều ra cùng một chữ.
 
