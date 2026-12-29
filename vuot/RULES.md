@@ -1,0 +1,100 @@
+# Vuốt Tem: luật dựng
+
+Tên tạm. Đơn vị 1000 / em. Số đo lấy từ ảnh mẫu tham khảo (một font slab hẹp vẽ riêng cho thương hiệu), chữ hoa trong ảnh cao 97 điểm ảnh, tức một điểm ảnh ≈ 7 đơn vị.
+
+## 0. Thứ tự làm
+
+1. **Vẽ lại y mẫu**, chân phiến, móc cắt phẳng. Lệch trung bình 1,7 đơn vị so với viền mẫu, trung vị của mức lệch 95% là 3,9 (nửa điểm ảnh).
+2. **Rồi mới vuốt nhọn từng bộ phận.** Hai bản chung một bộ số. Chỉ chân và móc đổi hình.
+
+`GOC=1` trước lệnh thì ra bản bước 1, không có thì ra bản vuốt.
+
+## 1. Phân bộ phận: cái gì là chân, cái gì không
+
+| Bộ phận | Ở đâu | Vuốt? |
+|---|---|---|
+| **Chân ngang** | chân và đầu mọi thân, mọi nét chéo; đỉnh trụ G; tay và gót & | nhọn |
+| **Chân đầu thân** | b d h k l, i j m n p r u, số 1 | nhọn |
+| **Chân đứng ở đầu tay** | E F L T Z z, thanh giữa E F, đầu C G S s, 2 3 5 7 | nhọn |
+| **Móc ở chân** | đuôi a c e t, C J R Q, y j, 3 5 9 (6 là 9 xoay), @ | nhọn |
+| **Thanh ngang (crossbar)** | f t e A H E F 4 đ Đ, tai g | **giữ nguyên, hai đầu vuông** |
+| **Tay chữ** | E F L T Z z 2 3 5 7 | giữ nguyên |
+| **Đầu nét ở trên** | a c f r 2 ? | giữ nguyên, cắt cụt |
+| **Thân, vòng, vai, gót** | còn lại; kể cả vai tròn của t, gót b, đầu q, đỉnh A | giữ nguyên |
+
+Câu hỏi để phân: *bỏ bộ phận này đi, chữ còn đọc ra không?* Bỏ chân thì n vẫn là n. Bỏ thanh ngang thì t thành l. Vì vậy thanh ngang là nét.
+
+## 2. Khung
+
+| Hoa | x | Đầu b d h l | Đuôi p q | Vượt dòng |
+|---|---|---|---|---|
+| 700 | 540 (.77) | 732 | −202 | 16 |
+
+## 3. Bảng nét
+
+| | Hoa | Thường | Số |
+|---|---|---|---|
+| Thân đứng | 98 | 90 | 94 |
+| Sườn vòng | 117 | 105 | 107 |
+| Nét mảnh: thanh, tay, đỉnh vòng | 50 | 50 | 52 |
+| Thanh đậm của 2 3 4 5 7 | | | 82–90 |
+| Chéo đậm / mảnh, đo vuông góc | 96 / 57 | 88 / 55 | |
+| Thân mảnh N U / M trái | 66 / 60 | | |
+
+- **Vòng**: ngoài là elip thật (O 490 × 732, o 410 × 572). Lòng là khe vách đứng, hai đầu nửa oval. Độ tương phản nằm ở chỗ lệch giữa hai hình này.
+- **D** là nửa phải của O. **b d p q** là nửa phải của o. Vòm **n h m u** dùng lại cung của lòng o.
+- **B P R**: ngoài nửa elip, lòng khe thẳng bo góc 104–114.
+- **X x**: mỗi nét chéo mảnh là hai nửa song song, so le 30–39 ở chỗ cắt. Mắt nối lại thành một nét thẳng.
+- **R**: chân là một thân đứng rơi từ bụng, đuôi hất lên.
+- Chấm i nằm ngang 160 × 104, chấm ! ? đứng 112 × 160. Số 0 gạch chéo.
+
+## 4. Chân và móc: bản gốc so với bản vuốt
+
+| | Gốc | Vuốt |
+|---|---|---|
+| Chân ngang | phiến dày 51, góc bo 24 | mặt ngoài phẳng trên đường chân; mặt trong là một vết cắn, rời thân ở 116 (hoa) / 98 (thường), tới mũi 14° |
+| Vươn khỏi thân | 90 hoa, 70 thường; phía hở 110–134 | như gốc |
+| Ở nét chéo | ngoài 26–46, trong 104–122 | như gốc |
+| Chân đứng đầu tay | phiến 50, vết cắn một phần tư vòng | mép ngoài thẳng đứng; mép trong cong một hơi tới mũi 9°, dài thêm 26 để bù mực |
+| Chân đầu thân | phiến có vết cắn tròn phía trên | hai vết cắn, trên và dưới, gặp nhau ở mũi hướng trái |
+| Móc | nét 50, cắt phẳng | mép ngoài giữ nguyên; mép trong cong một hơi từ đáy lòng tới mũi, dài thêm 42 |
+
+Mọi mũi đều là **một điểm thật**, không bo, không cắt. Muốn đổi độ sắc cho cả bộ thì sửa bốn số ở đầu `sources/parts.py`: góc mũi `TA` `WA`, độ cao vết cắn `SH` `sh`.
+
+## 5. Khoảng cách
+
+Đo trên các hàng chữ của mẫu, xếp theo mắt chứ không theo ô:
+
+| Cặp | Khe |
+|---|---|
+| chân – chân (HI, hi, lm) | 22 (mẫu 20–31) |
+| vòng – vòng (bc, pq) | 34 (mẫu 34–38) |
+| chân – vòng (NO, OP, DE, no, op, de) | 0–12 (mẫu −5 đến 5) |
+
+Chuẩn trắng là hai chữ o cạnh nhau. Hai chữ không dấu không gần nhau quá 22, đo mũi tới mũi (làm tròn có thể ra 21). Hai cặp có dấu còn sát hơn: Nĩ 17, Vĩ 18.
+
+## 6. Dấu tiếng Việt (tự thêm, mẫu không có)
+
+- Dấu là **nét**, không phải chân: thon dần nhưng đầu cắt phẳng.
+- Trên mũ: sắc và hỏi bên phải, huyền bên trái, ngã đứng giữa phía trên. Trên trăng: mọi thanh đứng giữa.
+- Sừng mỏng ở gốc, nở lên đầu, cắt phẳng. Đỉnh 676 thường, 814 hoa. Ở ư Ư mép trong về đúng góc trên của thân.
+- đ bỏ chân đầu thân, chỉ còn thanh ngang hai đầu vuông.
+- Gõ dấu rời hay dựng sẵn đều ra cùng một chữ.
+
+W, w, dấu câu ngoài ! ? và ₫ cũng là phần tự thêm, dựng từ cùng bảng nét.
+
+## 7. Bản quyền
+
+Hình chữ bám rất sát mẫu tham khảo: đo rồi dựng lại bằng số, không đồ viền. Mẫu là font riêng của một thương hiệu. Dùng để học và thử thì được; muốn bán hay phát hành thì phải xin phép, hoặc đẩy khung chữ đi xa hơn.
+
+## 8. Dựng
+
+```bash
+pip install fonttools brotli skia-pathops uharfbuzz numpy scipy Pillow
+```
+
+```bash
+cd vuot/sources && python3 build.py && python3 sheet.py && python3 kiem.py
+```
+
+`build.py` xuất font vào `fonts/`, `sheet.py` vẽ hình vào `preview/`, `kiem.py` kiểm rằng việc vuốt nhọn không đụng tới thanh ngang và tay chữ.
