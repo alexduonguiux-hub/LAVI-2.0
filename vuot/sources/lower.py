@@ -54,13 +54,14 @@ def flip(p, ax): return T(p, -1, 0, 0, 1, 2 * ax, 0)
 
 
 bw = bowl(74 + v)
-heel = lambda x, w=v: P((x, 120), (x, 0), (x + 46, 0), (x + 46, 18), (x + 46, 38, x + 60, 50, x + 76, 50), (x + w, 50), (x + w, 120))        # gót b, xoay nửa vòng là đầu q
+heel = lambda x, w=v, dn=30: spur(x, x + w, 50, dn) if not GOC else P((x, 120), (x, 0), (x + 46, 0), (x + 46, 18), (x + 46, 38, x + 60, 50, x + 76, 50), (x + w, 50), (x + w, 120))        # gót b, xoay nửa vòng là đầu q
 bs = heel(74)
 _('b', U(st(74, 60, ASC, foot=None), bs, bw))
 _('p', U(stem(74, DESC, XO - FLAG + 6, v, foot=(sl, so), h=sh), flag(74, XO), bw))
 xq = ox - vo; dbw = flip(bowl(0), xq / 2)
 _('d', U(stem(xq, 60, ASC - FLAG + 6, v), flag(xq, ASC, L=84), dbw, P((xq, 70), (xq, 50), (xq + 20, 0), (xq + v, 0), (xq + v, 70)), claw(xq + v, 0, 1, 1, sl, sh)))
-qs = T(heel(0), -1, 0, 0, -1, xq + v, X)
+qs = T(heel(0, dn=38), -1, 0, 0, -1, xq + v, X)
+if not GOC: LOG[-1] = ('moc', T(LOG[-1][1], -1, 0, 0, -1, xq + v, X))
 _('q', U(stem(xq, DESC, 450, v, foot=(so - 4, sl), h=sh), qs, dbw))
 
 # ---- c e

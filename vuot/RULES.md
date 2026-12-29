@@ -19,7 +19,8 @@ Tên tạm. Đơn vị 1000 / em. Số đo lấy từ ảnh mẫu tham khảo (m
 | **Móc** | ở chân: đuôi a c e t, C J R Q, y j, 3 5 9 (6 là 9 xoay), @ | nhọn |
 | **Thanh ngang (crossbar)** | f t e A H E F 4 đ Đ | **giữ nguyên, hai đầu vuông** |
 | **Tay chữ** | E F L T Z z 2 3 5 7 | giữ nguyên |
-| **Thân, vòng, vai, gót** | còn lại; kể cả gót b, đầu q, đỉnh A | giữ nguyên |
+| **Gót** | gót b G; đầu q là gót b xoay nửa vòng | nhọn, vết cắn đi từ mũi tới chỗ bụng rời thân |
+| **Thân, vòng, vai, đỉnh chéo** | còn lại; kể cả đỉnh A và đáy V W N | giữ nguyên |
 
 Câu hỏi để phân: *bỏ bộ phận này đi, chữ còn đọc ra không?* Bỏ chân thì n vẫn là n. Bỏ thanh ngang thì t thành l. Vì vậy thanh ngang là nét.
 
@@ -79,6 +80,8 @@ Câu hỏi để phân: *bỏ bộ phận này đi, chữ còn đọc ra không?
 | b d h k l đ | 732 | 758 | 26 |
 | i j m n p r u | 556 | 582 | 26 |
 | t | 669 | 713 | 44 |
+| Gót b G | 0 | −30 | 30 |
+| Đầu q | 540 | 578 | 38 |
 
 Trong các họ đã xem, số 1 đỉnh nhọn cũng cao hơn số 0: Gloock, Fraunces, Imbue, Caudex.
 

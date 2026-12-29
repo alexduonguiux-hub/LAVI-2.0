@@ -161,6 +161,12 @@ def flag(x, top, w=v, L=sl, cut=None, R=46, y=51, rs=22, to=None):
     return tag('co', P(*q, (px - (0 if to else .14 * h), py - (.52 if to else .42) * h, tip[0] + (.56 if to else .54) * W, ty + (.18 if to else .24) * h, *tip), (tip[0] + .52 * L, ty - 8, x, ty - 22, x, ty - 82), (x + w, ty - 82)))
 
 
+def spur(xo, xi, y, dn=30, top=120):
+    """Gót nhọn của b G, xoay nửa vòng là đầu q: mép ngoài xo thẳng đứng xuống tới mũi, dưới đường chân dn; mép trong là một vết cắn lên tới chỗ bụng rời thân (xi, y)."""
+    h = y + dn; w = xi - xo; s = 1 if w > 0 else -1
+    return tag('moc', P((xo, top), (xo, -dn), (xo + s * .16 * h, -dn + .42 * h, xo + .56 * w, y - .14 * h, xi, y), (xi, top)))
+
+
 FLAG = 66 + 82                # cờ cao chừng này; thân dừng ở top - FLAG
 
 
